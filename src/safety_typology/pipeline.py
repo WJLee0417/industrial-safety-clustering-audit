@@ -1,35 +1,35 @@
-"""Orchestrate the clean-room public pipeline without exposing row-level state."""
+"""Orchestrate train-only fitting and aggregate-only holdout diagnostics."""
 
 from __future__ import annotations
 
 import pandas as pd
 
-from safety_typology.clustering import run_candidate_diagnostics
 from safety_typology.configuration import PipelineConfig
 from safety_typology.input_validation import validate_public_input
-from safety_typology.preprocessing import standardize_features
 from safety_typology.reporting import build_aggregate_report
+from safety_typology.train_only import aggregate_cluster_counts, fit_train_only
 
 
 def analyze(frame: pd.DataFrame, config: PipelineConfig) -> dict[str, object]:
-    """Return only aggregate diagnostics, method metadata, and interpretation warnings.
+    """Return only aggregate diagnostics after fitting all learned state on train data.
 
-    The standardized matrix and record-level cluster labels exist only inside this
-    function's collaborators. They are never returned or written to public output.
+    Holdout rows are transformed and assigned with frozen train-fitted state. They
+    cannot affect preprocessing, candidate selection, final clustering fit, or output
+    selection. Row-level labels and matrices remain local to this function.
     """
     features = validate_public_input(frame, config.input_schema, config.feature_columns)
-    matrix = standardize_features(frame, features)
-    candidate_metrics = run_candidate_diagnostics(
-        matrix,
-        config.candidate_clusters,
-        config.random_seed,
-        config.algorithm.n_init,
-        config.algorithm.stability_resamples,
-        config.algorithm.sample_fraction,
-    )
+    train_only_fit = fit_train_only(frame, config)
+    holdout_matrix = train_only_fit.preprocessor.transform(train_only_fit.split.holdout)
+    holdout_labels = train_only_fit.final_model.predict(holdout_matrix)
     return build_aggregate_report(
         record_count=len(frame),
         feature_count=len(features),
-        candidate_metrics=candidate_metrics,
+        candidate_metrics=train_only_fit.candidate_metrics,
+        selected_clusters=train_only_fit.selected_clusters,
+        train_rows=len(train_only_fit.split.train),
+        holdout_rows=len(train_only_fit.split.holdout),
+        holdout_fraction=train_only_fit.split.holdout_fraction,
+        holdout_cluster_counts=aggregate_cluster_counts(holdout_labels),
+        preprocessor_description=train_only_fit.preprocessor.description,
         config=config,
     )

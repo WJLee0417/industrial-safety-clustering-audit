@@ -14,6 +14,8 @@ PUBLIC_REPORT_KEYS = frozenset(
         "candidate_metrics",
         "selected_clusters",
         "methods",
+        "split",
+        "holdout_diagnostics",
         "warning",
     }
 )
@@ -23,15 +25,23 @@ def build_aggregate_report(
     record_count: int,
     feature_count: int,
     candidate_metrics: list[dict[str, float | int]],
+    selected_clusters: int,
+    train_rows: int,
+    holdout_rows: int,
+    holdout_fraction: float,
+    holdout_cluster_counts: dict[str, int],
+    preprocessor_description: str,
     config: PipelineConfig,
 ) -> dict[str, object]:
     """Build the sole public return shape: aggregates, methods, and a warning."""
-    selected = max(candidate_metrics, key=lambda item: (item["silhouette"], item["stability_ari"]))
+    proportions = {
+        cluster: round(count / holdout_rows, 6) for cluster, count in holdout_cluster_counts.items()
+    }
     return {
         "record_count": record_count,
         "feature_count": feature_count,
         "candidate_metrics": candidate_metrics,
-        "selected_clusters": selected["clusters"],
+        "selected_clusters": selected_clusters,
         "methods": {
             "algorithm": config.algorithm.name,
             "random_seed": config.random_seed,
@@ -39,11 +49,27 @@ def build_aggregate_report(
             "n_init": config.algorithm.n_init,
             "stability_resamples": config.algorithm.stability_resamples,
             "sample_fraction": config.algorithm.sample_fraction,
-            "selection_scope": "discovery-stage internal diagnostic only",
+            "selection_scope": "development/train-only internal diagnostic",
+            "selection_criterion": "train silhouette, then train resampling ARI",
+            "preprocessor": preprocessor_description,
+            "fit_scope": "development/train partition only",
+            "rejected_columns": [],
+        },
+        "split": {
+            "train_rows": train_rows,
+            "holdout_rows": holdout_rows,
+            "holdout_fraction": holdout_fraction,
+            "seed": config.random_seed,
+        },
+        "holdout_diagnostics": {
+            "cluster_counts": holdout_cluster_counts,
+            "assignment_proportions": proportions,
+            "purpose": "out-of-sample consistency diagnostic only",
         },
         "warning": (
-            "Candidate selection is an internal discovery diagnostic, not evidence that a "
-            "substantive typology exists and not an accident prediction or risk ranking."
+            "Candidate selection is train-only and internal. The holdout partition assesses "
+            "out-of-sample consistency only; it does not evaluate future accidents or "
+            "incident outcomes."
         ),
     }
 
