@@ -1,9 +1,21 @@
 from __future__ import annotations
 
+import inspect
+from pathlib import Path
+
 import pandas as pd
 import pytest
+import safety_typology.synthetic as synthetic_module
 from safety_typology.pipeline import analyze, validate_public_input
-from safety_typology.synthetic import FEATURE_COLUMNS, make_synthetic_survey
+from safety_typology.synthetic import (
+    DEFAULT_SYNTHETIC_SEED,
+    FEATURE_COLUMNS,
+    FORBIDDEN_PUBLIC_COLUMNS,
+    SYNTHETIC_COLUMNS,
+    SYNTHETIC_SCHEMA_CONTRACT,
+    make_synthetic_survey,
+    validate_synthetic_schema,
+)
 
 
 def test_synthetic_generator_has_no_identifier_or_outcome_columns() -> None:
@@ -11,6 +23,42 @@ def test_synthetic_generator_has_no_identifier_or_outcome_columns() -> None:
     assert len(frame) == 40
     assert set(FEATURE_COLUMNS).issubset(frame.columns)
     assert not {"id", "incident", "accident", "cluster_label"}.intersection(frame.columns)
+
+
+def test_synthetic_generator_meets_the_public_schema_contract() -> None:
+    frame = make_synthetic_survey(rows=40, seed=DEFAULT_SYNTHETIC_SEED)
+
+    assert tuple(frame.columns) == SYNTHETIC_COLUMNS
+    assert SYNTHETIC_SCHEMA_CONTRACT["random_seed"] == DEFAULT_SYNTHETIC_SEED
+    assert not set(frame.columns).intersection(FORBIDDEN_PUBLIC_COLUMNS)
+    assert frame.isna().sum().sum() == 0
+    assert set(frame["sector"]).issubset({"manufacturing", "service"})
+    for column in FEATURE_COLUMNS:
+        assert pd.api.types.is_float_dtype(frame[column])
+        assert frame[column].between(1.0, 5.0).all()
+    validate_synthetic_schema(frame)
+
+
+def test_synthetic_schema_rejects_forbidden_columns() -> None:
+    frame = make_synthetic_survey(rows=30)
+    frame["respondent_id"] = "not-permitted"
+
+    with pytest.raises(ValueError, match="forbidden columns"):
+        validate_synthetic_schema(frame)
+
+
+def test_versioned_synthetic_csv_meets_the_public_schema_contract() -> None:
+    root = Path(__file__).resolve().parents[1]
+    frame = pd.read_csv(root / "data" / "synthetic" / "survey_example.csv")
+
+    validate_synthetic_schema(frame)
+
+
+def test_generator_accepts_no_source_data_and_has_no_data_loading_api() -> None:
+    assert tuple(inspect.signature(make_synthetic_survey).parameters) == ("rows", "seed")
+    generator_source = inspect.getsource(synthetic_module)
+    for loader in ("read_csv(", "read_excel(", "read_parquet(", "read_pickle("):
+        assert loader not in generator_source
 
 
 def test_analysis_returns_aggregate_metrics_only() -> None:

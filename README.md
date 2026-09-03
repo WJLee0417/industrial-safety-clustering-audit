@@ -30,9 +30,9 @@ Cluster names are intentionally neutral (`Type 1`, `Type 2`, …). Their numeric
 
 ## Data policy
 
-Only synthetic data are included. `data/synthetic/survey_example.csv` is generated from documented random distributions; it is not sampled, masked, or derived from a real survey.
+Only synthetic data are included. `data/synthetic/survey_example.csv` is generated from documented constructed distributions and a fixed seed; it is not sampled, masked, or derived from a real survey. Its columns, types, ranges, missing-value policy, forbidden fields, seed, and generation responsibility are defined in the [synthetic data contract](docs/SYNTHETIC_DATA_CONTRACT.md).
 
-Never add raw survey responses, workplace or respondent identifiers, row-level labels, contact information, credentials, internal reports, or original slide decks. Real data, if ever accessed under a separate authorization, must stay outside this repository and must not be used by the public CI workflow.
+Never add raw survey responses, workplace or respondent identifiers, row-level labels, contact information, credentials, internal reports, or original slide decks. Real data, if ever accessed under a separate authorization, must stay in an approved controlled environment and must not be used by the public CI workflow. Releases require the [public disclosure review checklist](docs/PUBLIC_DISCLOSURE_REVIEW.md); the automated safety check is not a complete privacy or rights review.
 
 ## Reproduce the public example
 
@@ -59,6 +59,6 @@ The pipeline writes only aggregate metrics to `artifacts/public/summary.json`. T
 
 ## Repository exclusions
 
-This repository excludes raw and restricted data, IDs, row-level outputs, personal information, proprietary or team-only material, original presentations, and any claimed accident-outcome model. See [data governance](docs/DATA_GOVERNANCE.md), [reproduction scope](docs/REPRODUCTION_SCOPE.md), and [ownership guidance](docs/CONTRIBUTION_AND_OWNERSHIP.md).
+This repository excludes raw and restricted data, IDs, row-level outputs, personal information, proprietary or team-only material, original presentations, and any claimed accident-outcome model. See [data governance](docs/DATA_GOVERNANCE.md), the [schema contract](docs/SYNTHETIC_DATA_CONTRACT.md), [validation boundaries](docs/VALIDATION_BOUNDARIES.md), [reproduction scope](docs/REPRODUCTION_SCOPE.md), and [ownership guidance](docs/CONTRIBUTION_AND_OWNERSHIP.md).
 
 No license is supplied at this stage because code ownership has not yet been finalized.
