@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -11,11 +10,13 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from safety_typology.configuration import load_pipeline_config  # noqa: E402
 from safety_typology.pipeline import analyze  # noqa: E402
+from safety_typology.reporting import write_aggregate_report  # noqa: E402
 
 
 def main() -> None:
-    config = json.loads((ROOT / "configs" / "public_example.json").read_text(encoding="utf-8"))
+    config = load_pipeline_config(ROOT / "configs" / "public_example.json")
     source = ROOT / "data" / "synthetic" / "survey_example.csv"
     if not source.exists():
         raise FileNotFoundError(
@@ -23,14 +24,10 @@ def main() -> None:
         )
     summary = analyze(
         pd.read_csv(source),
-        config["feature_columns"],
-        config["candidate_clusters"],
-        config["random_seed"],
-        config["stability_resamples"],
-        config["sample_fraction"],
+        config,
     )
     destination = ROOT / "artifacts" / "public" / "summary.json"
-    destination.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    write_aggregate_report(summary, destination)
     print(f"wrote aggregate summary: {destination.relative_to(ROOT)}")
 
 

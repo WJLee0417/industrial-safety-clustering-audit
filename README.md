@@ -50,6 +50,12 @@ python -m venv .venv
 
 The pipeline writes only aggregate metrics to `artifacts/public/summary.json`. The output deliberately contains no input rows or record-level cluster assignments.
 
+## Clean-room pipeline boundary
+
+The public workflow is modular: declared-schema validation, internal-only feature preprocessing, internal-only clustering diagnostics, and aggregate report writing have separate responsibilities. The configuration declares only the input schema, feature list, seed, candidate counts, and algorithm settings. Public return values and files contain only aggregate metrics, method metadata, and an interpretation warning; they never contain record assignments, distances, profiles, identifiers, or intermediate matrices.
+
+Candidate-count selection is a discovery-stage internal diagnostic. It does not prove that a substantive type exists and does not establish accident risk. This repository does not implement train-only validation, operational deployment, or real-time monitoring. See the [clean-room pipeline design](docs/CLEANROOM_PIPELINE.md).
+
 ## Core limitations
 
 - Synthetic results demonstrate software behavior only; they do not validate a substantive finding.

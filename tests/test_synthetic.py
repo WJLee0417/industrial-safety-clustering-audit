@@ -6,7 +6,9 @@ from pathlib import Path
 import pandas as pd
 import pytest
 import safety_typology.synthetic as synthetic_module
-from safety_typology.pipeline import analyze, validate_public_input
+from safety_typology.configuration import load_pipeline_config
+from safety_typology.input_validation import validate_public_input
+from safety_typology.pipeline import analyze
 from safety_typology.synthetic import (
     DEFAULT_SYNTHETIC_SEED,
     FEATURE_COLUMNS,
@@ -16,6 +18,9 @@ from safety_typology.synthetic import (
     make_synthetic_survey,
     validate_synthetic_schema,
 )
+
+ROOT = Path(__file__).resolve().parents[1]
+PIPELINE_CONFIG = load_pipeline_config(ROOT / "configs" / "public_example.json")
 
 
 def test_synthetic_generator_has_no_identifier_or_outcome_columns() -> None:
@@ -48,8 +53,7 @@ def test_synthetic_schema_rejects_forbidden_columns() -> None:
 
 
 def test_versioned_synthetic_csv_meets_the_public_schema_contract() -> None:
-    root = Path(__file__).resolve().parents[1]
-    frame = pd.read_csv(root / "data" / "synthetic" / "survey_example.csv")
+    frame = pd.read_csv(ROOT / "data" / "synthetic" / "survey_example.csv")
 
     validate_synthetic_schema(frame)
 
@@ -62,28 +66,23 @@ def test_generator_accepts_no_source_data_and_has_no_data_loading_api() -> None:
 
 
 def test_analysis_returns_aggregate_metrics_only() -> None:
-    result = analyze(
-        make_synthetic_survey(seed=9),
-        FEATURE_COLUMNS,
-        candidate_clusters=(2, 3),
-        stability_resamples=3,
-    )
+    result = analyze(make_synthetic_survey(seed=9), PIPELINE_CONFIG)
     assert result["record_count"] == 240
-    assert result["selected_clusters"] in {2, 3}
-    assert len(result["candidate_metrics"]) == 2
+    assert result["selected_clusters"] in {2, 3, 4}
+    assert len(result["candidate_metrics"]) == 3
     assert "assignments" not in result
-    assert "not an accident prediction" in result["interpretation_notice"].lower()
+    assert "not an accident prediction" in result["warning"].lower()
 
 
 def test_forbidden_columns_are_rejected() -> None:
     frame = make_synthetic_survey(rows=30)
     frame["incident"] = 0
     with pytest.raises(ValueError, match="forbidden"):
-        validate_public_input(frame, FEATURE_COLUMNS)
+        validate_public_input(frame, PIPELINE_CONFIG.input_schema, PIPELINE_CONFIG.feature_columns)
 
 
 def test_missing_values_are_rejected() -> None:
     frame = make_synthetic_survey(rows=30)
     frame.loc[0, "participation"] = pd.NA
     with pytest.raises(ValueError, match="missing"):
-        validate_public_input(frame, FEATURE_COLUMNS)
+        validate_public_input(frame, PIPELINE_CONFIG.input_schema, PIPELINE_CONFIG.feature_columns)
