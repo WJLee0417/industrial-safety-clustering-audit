@@ -1,4 +1,4 @@
-"""Fail if public-tracked files look like prohibited data or secrets."""
+"""Apply automated public-release guardrails; manual disclosure review remains required."""
 
 from __future__ import annotations
 
@@ -8,8 +8,27 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BLOCKED_SUFFIXES = {".xlsx", ".xls", ".parquet", ".feather", ".pkl", ".pickle", ".joblib", ".pptx"}
-BLOCKED_PARTS = {"raw", "private", "restricted", "secrets", "credentials"}
+BLOCKED_SUFFIXES = {
+    ".xlsx",
+    ".xls",
+    ".parquet",
+    ".feather",
+    ".pkl",
+    ".pickle",
+    ".joblib",
+    ".pptx",
+    ".docx",
+    ".pdf",
+}
+BLOCKED_PARTS = {
+    "raw",
+    "private",
+    "restricted",
+    "secrets",
+    "credentials",
+    "team-only",
+    "internal",
+}
 SECRET_PATTERN = re.compile(
     r"(?i)(api[_-]?key|secret|password|token)\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{12,}"
 )
@@ -18,8 +37,18 @@ CSV_FORBIDDEN_COLUMNS = {
     "identifier",
     "workplace_id",
     "respondent_id",
+    "employee_id",
+    "record_id",
+    "name",
+    "email",
+    "phone",
     "cluster_label",
     "incident",
+    "accident",
+    "injury",
+    "outcome",
+    "raw_survey",
+    "raw_response",
 }
 
 
@@ -37,6 +66,11 @@ def tracked_or_present_files() -> list[Path]:
         return [path for path in ROOT.rglob("*") if path.is_file() and ".git" not in path.parts]
 
 
+def normalized_csv_column(name: str) -> str:
+    """Normalize simple header spelling variants before comparing prohibited fields."""
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+
+
 def main() -> int:
     violations: list[str] = []
     for path in tracked_or_present_files():
@@ -46,7 +80,10 @@ def main() -> int:
             violations.append(f"prohibited file location/type: {relative}")
             continue
         if path.suffix.lower() == ".csv":
-            header = set(path.read_text(encoding="utf-8").splitlines()[0].lower().split(","))
+            header = {
+                normalized_csv_column(column)
+                for column in path.read_text(encoding="utf-8").splitlines()[0].split(",")
+            }
             overlap = sorted(header.intersection(CSV_FORBIDDEN_COLUMNS))
             if overlap:
                 violations.append(f"prohibited CSV columns ({', '.join(overlap)}): {relative}")
@@ -56,7 +93,10 @@ def main() -> int:
     if violations:
         print("PUBLIC SAFETY CHECK FAILED", *violations, sep="\n- ")
         return 1
-    print("public safety check passed: no prohibited files, CSV columns, or obvious secrets found")
+    print(
+        "automated public safety guardrails passed: no blocked files, CSV columns, or obvious "
+        "secrets found; a human privacy, disclosure, and rights review is still required"
+    )
     return 0
 
 
