@@ -7,6 +7,7 @@ __pycache__/
 htmlcov/
 .venv/
 venv/
+.worktrees/
 .env
 .env.*
 !.env.example
