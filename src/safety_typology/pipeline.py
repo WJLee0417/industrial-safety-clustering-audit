@@ -7,6 +7,7 @@ import pandas as pd
 from safety_typology.configuration import PipelineConfig
 from safety_typology.input_validation import validate_public_input
 from safety_typology.reporting import build_aggregate_report
+from safety_typology.robustness import run_robustness_audit
 from safety_typology.train_only import aggregate_cluster_counts, fit_train_only
 
 
@@ -33,3 +34,11 @@ def analyze(frame: pd.DataFrame, config: PipelineConfig) -> dict[str, object]:
         preprocessor_description=train_only_fit.preprocessor.description,
         config=config,
     )
+
+
+def analyze_with_robustness(frame: pd.DataFrame, config: PipelineConfig) -> dict[str, object]:
+    """Attach a predefined train-only aggregate audit without changing the selected model."""
+    report = analyze(frame, config)
+    train_only_fit = fit_train_only(frame, config)
+    report["robustness_audit"] = run_robustness_audit(train_only_fit.split.train, config)
+    return report

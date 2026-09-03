@@ -62,6 +62,14 @@ The dataset is deterministically divided into development/train and holdout part
 
 The holdout partition is used only to assess out-of-sample consistency of the preprocessing and clustering procedure. It is not an evaluation of accident prediction or future incident outcomes. No external or future industrial-accident outcome labels are available or used.
 
+## Robustness and sensitivity audit
+
+Cluster robustness is assessed across predefined candidate counts, random seeds, resampling settings, sampling fractions, scalers, clustering algorithms, and missing-data strategies. Each audit run uses development/train rows only; audit findings cannot alter the frozen holdout procedure or selected model.
+
+Adjusted Rand Index, when comparable rows exist, is used only as a cluster-partition agreement or resampling-stability diagnostic. Sensitivity analyses compare predefined processing and clustering specifications; they do not measure accident-prediction performance. Without a population frame, invitation/response flow, exclusion reasons, selection probabilities, or valid weights, the magnitude and direction of sample-selection bias cannot be estimated or corrected.
+
+The historical k=6 silhouette claim was not reproduced in the current audit. Synthetic-data results do not validate or replace that historical claim. See [robustness audit methodology](docs/ROBUSTNESS_AUDIT.md).
+
 ## Core limitations
 
 - Synthetic results demonstrate software behavior only; they do not validate a substantive finding.
