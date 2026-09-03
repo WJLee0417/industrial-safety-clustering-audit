@@ -17,6 +17,7 @@ PUBLIC_REPORT_KEYS = frozenset(
         "split",
         "holdout_diagnostics",
         "warning",
+        "robustness_audit",
     }
 )
 
@@ -76,6 +77,7 @@ def build_aggregate_report(
 
 def write_aggregate_report(report: dict[str, object], destination: Path) -> None:
     """Persist only the curated public report shape to the requested public location."""
-    if set(report) != PUBLIC_REPORT_KEYS:
+    required = PUBLIC_REPORT_KEYS.difference({"robustness_audit"})
+    if not required.issubset(report) or not set(report).issubset(PUBLIC_REPORT_KEYS):
         raise ValueError("public report contains undeclared output fields")
     destination.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

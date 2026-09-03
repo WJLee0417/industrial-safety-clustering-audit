@@ -8,7 +8,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import RobustScaler, StandardScaler
 
 UNKNOWN_CATEGORY_POLICY = "all-zero encoded vector; do not expand the train vocabulary"
 
@@ -21,7 +21,7 @@ class FittedPreprocessor:
     numeric_features: tuple[str, ...]
     categorical_features: tuple[str, ...]
     numeric_imputer: SimpleImputer | None
-    scaler: StandardScaler | None
+    scaler: StandardScaler | RobustScaler | None
     category_vocabulary: dict[str, tuple[str, ...]]
 
     def transform(self, frame: pd.DataFrame) -> np.ndarray:
@@ -48,14 +48,15 @@ class FittedPreprocessor:
     def description(self) -> str:
         """Return non-sensitive method metadata suitable for a public audit report."""
         if self.categorical_features:
-            return "train-only median imputer, standard scaler, and fixed category vocabulary"
-        return "train-only median imputer and standard scaler"
+            return "train-only median imputer, predefined scaler, and fixed category vocabulary"
+        return "train-only median imputer and predefined scaler"
 
 
 def fit_preprocessor(
     train_frame: pd.DataFrame,
     features: Iterable[str],
     input_schema: Mapping[str, Mapping[str, object]],
+    scaler_name: str = "standard",
 ) -> FittedPreprocessor:
     """Fit every learned preprocessing parameter exclusively on the train partition."""
     feature_columns = tuple(features)
@@ -69,11 +70,16 @@ def fit_preprocessor(
         raise ValueError("configured features must use a supported public input type")
 
     numeric_imputer: SimpleImputer | None = None
-    scaler: StandardScaler | None = None
+    scaler: StandardScaler | RobustScaler | None = None
     if numeric_features:
         numeric_imputer = SimpleImputer(strategy="median")
         imputed_train = numeric_imputer.fit_transform(train_frame.loc[:, numeric_features])
-        scaler = StandardScaler().fit(imputed_train)
+        if scaler_name == "standard":
+            scaler = StandardScaler().fit(imputed_train)
+        elif scaler_name == "robust":
+            scaler = RobustScaler().fit(imputed_train)
+        else:
+            raise ValueError(f"unsupported predefined scaler: {scaler_name}")
 
     category_vocabulary = {
         column: tuple(sorted(train_frame[column].astype("string").fillna("__missing__").unique()))

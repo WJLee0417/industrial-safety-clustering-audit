@@ -32,7 +32,7 @@
     "sample_fraction": 0.8,
     "selection_scope": "development/train-only internal diagnostic",
     "selection_criterion": "train silhouette, then train resampling ARI",
-    "preprocessor": "train-only median imputer and standard scaler",
+    "preprocessor": "train-only median imputer and predefined scaler",
     "fit_scope": "development/train partition only",
     "rejected_columns": []
   },
@@ -53,5 +53,449 @@
     },
     "purpose": "out-of-sample consistency diagnostic only"
   },
-  "warning": "Candidate selection is train-only and internal. The holdout partition assesses out-of-sample consistency only; it does not evaluate future accidents or incident outcomes."
+  "warning": "Candidate selection is train-only and internal. The holdout partition assesses out-of-sample consistency only; it does not evaluate future accidents or incident outcomes.",
+  "robustness_audit": {
+    "metadata": {
+      "audit_version": "1",
+      "seeds": [
+        11,
+        23
+      ],
+      "candidate_k": [
+        2,
+        3
+      ],
+      "sampling_fractions": [
+        0.8,
+        1.0
+      ],
+      "resampling_methods": [
+        "subsample_without_replacement",
+        "bootstrap"
+      ],
+      "scalers": [
+        "standard",
+        "robust"
+      ],
+      "algorithms": [
+        "kmeans",
+        "gaussian_mixture"
+      ],
+      "missing_data_strategies": [
+        "median_imputation",
+        "complete_case"
+      ],
+      "fit_scope": "development/train partition only",
+      "data_type": "synthetic",
+      "holdout_purpose": "out-of-sample consistency only; not outcome evaluation"
+    },
+    "robustness_summary": {
+      "by_k": [
+        {
+          "k": 2,
+          "run_count": 11,
+          "silhouette_mean": 0.612159,
+          "silhouette_std": 0.002671,
+          "silhouette_min": 0.606736,
+          "silhouette_max": 0.61447,
+          "partition_agreement": {
+            "status": "COMPARABLE",
+            "pair_count": 45,
+            "ari_mean": 1.0,
+            "ari_std": 0.0,
+            "interpretation": "cluster partition agreement / resampling stability diagnostic only"
+          },
+          "failed_run_count": 0
+        },
+        {
+          "k": 3,
+          "run_count": 11,
+          "silhouette_mean": 0.376109,
+          "silhouette_std": 0.017969,
+          "silhouette_min": 0.363799,
+          "silhouette_max": 0.405899,
+          "partition_agreement": {
+            "status": "COMPARABLE",
+            "pair_count": 45,
+            "ari_mean": 0.758173,
+            "ari_std": 0.213142,
+            "interpretation": "cluster partition agreement / resampling stability diagnostic only"
+          },
+          "failed_run_count": 0
+        }
+      ],
+      "failed_run_count": 0
+    },
+    "sensitivity_runs": [
+      {
+        "k": 2,
+        "seed": 11,
+        "sampling_fraction": 0.8,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "kmeans",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 144,
+        "silhouette": 0.606736,
+        "cluster_counts": {
+          "0": 67,
+          "1": 77
+        }
+      },
+      {
+        "k": 2,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "bootstrap",
+        "scaler": "standard",
+        "algorithm": "kmeans",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.614382,
+        "cluster_counts": {
+          "0": 89,
+          "1": 91
+        }
+      },
+      {
+        "k": 2,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "robust",
+        "algorithm": "gaussian_mixture",
+        "missing_strategy": "complete_case",
+        "effective_rows": 180,
+        "silhouette": 0.610071,
+        "cluster_counts": {
+          "0": 81,
+          "1": 99
+        }
+      },
+      {
+        "k": 2,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "robust",
+        "algorithm": "gaussian_mixture",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.610071,
+        "cluster_counts": {
+          "0": 81,
+          "1": 99
+        }
+      },
+      {
+        "k": 2,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "robust",
+        "algorithm": "kmeans",
+        "missing_strategy": "complete_case",
+        "effective_rows": 180,
+        "silhouette": 0.610071,
+        "cluster_counts": {
+          "0": 81,
+          "1": 99
+        }
+      },
+      {
+        "k": 2,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "robust",
+        "algorithm": "kmeans",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.610071,
+        "cluster_counts": {
+          "0": 81,
+          "1": 99
+        }
+      },
+      {
+        "k": 2,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "gaussian_mixture",
+        "missing_strategy": "complete_case",
+        "effective_rows": 180,
+        "silhouette": 0.61447,
+        "cluster_counts": {
+          "0": 81,
+          "1": 99
+        }
+      },
+      {
+        "k": 2,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "gaussian_mixture",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.61447,
+        "cluster_counts": {
+          "0": 81,
+          "1": 99
+        }
+      },
+      {
+        "k": 2,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "kmeans",
+        "missing_strategy": "complete_case",
+        "effective_rows": 180,
+        "silhouette": 0.61447,
+        "cluster_counts": {
+          "0": 81,
+          "1": 99
+        }
+      },
+      {
+        "k": 2,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "kmeans",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.61447,
+        "cluster_counts": {
+          "0": 81,
+          "1": 99
+        }
+      },
+      {
+        "k": 2,
+        "seed": 23,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "kmeans",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.61447,
+        "cluster_counts": {
+          "0": 99,
+          "1": 81
+        }
+      },
+      {
+        "k": 3,
+        "seed": 11,
+        "sampling_fraction": 0.8,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "kmeans",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 144,
+        "silhouette": 0.363799,
+        "cluster_counts": {
+          "0": 48,
+          "1": 67,
+          "2": 29
+        }
+      },
+      {
+        "k": 3,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "bootstrap",
+        "scaler": "standard",
+        "algorithm": "kmeans",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.404314,
+        "cluster_counts": {
+          "0": 61,
+          "1": 91,
+          "2": 28
+        }
+      },
+      {
+        "k": 3,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "robust",
+        "algorithm": "gaussian_mixture",
+        "missing_strategy": "complete_case",
+        "effective_rows": 180,
+        "silhouette": 0.405899,
+        "cluster_counts": {
+          "0": 49,
+          "1": 99,
+          "2": 32
+        }
+      },
+      {
+        "k": 3,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "robust",
+        "algorithm": "gaussian_mixture",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.405899,
+        "cluster_counts": {
+          "0": 49,
+          "1": 99,
+          "2": 32
+        }
+      },
+      {
+        "k": 3,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "robust",
+        "algorithm": "kmeans",
+        "missing_strategy": "complete_case",
+        "effective_rows": 180,
+        "silhouette": 0.367709,
+        "cluster_counts": {
+          "0": 57,
+          "1": 81,
+          "2": 42
+        }
+      },
+      {
+        "k": 3,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "robust",
+        "algorithm": "kmeans",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.367709,
+        "cluster_counts": {
+          "0": 57,
+          "1": 81,
+          "2": 42
+        }
+      },
+      {
+        "k": 3,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "gaussian_mixture",
+        "missing_strategy": "complete_case",
+        "effective_rows": 180,
+        "silhouette": 0.36463,
+        "cluster_counts": {
+          "0": 81,
+          "1": 66,
+          "2": 33
+        }
+      },
+      {
+        "k": 3,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "gaussian_mixture",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.36463,
+        "cluster_counts": {
+          "0": 81,
+          "1": 66,
+          "2": 33
+        }
+      },
+      {
+        "k": 3,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "kmeans",
+        "missing_strategy": "complete_case",
+        "effective_rows": 180,
+        "silhouette": 0.364205,
+        "cluster_counts": {
+          "0": 57,
+          "1": 81,
+          "2": 42
+        }
+      },
+      {
+        "k": 3,
+        "seed": 11,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "kmeans",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.364205,
+        "cluster_counts": {
+          "0": 57,
+          "1": 81,
+          "2": 42
+        }
+      },
+      {
+        "k": 3,
+        "seed": 23,
+        "sampling_fraction": 1.0,
+        "resampling_method": "subsample_without_replacement",
+        "scaler": "standard",
+        "algorithm": "kmeans",
+        "missing_strategy": "median_imputation",
+        "effective_rows": 180,
+        "silhouette": 0.364205,
+        "cluster_counts": {
+          "0": 42,
+          "1": 81,
+          "2": 57
+        }
+      }
+    ],
+    "failed_configurations": [],
+    "missingness": {
+      "overall_missing_rate": 0.0,
+      "feature_missing_rates": {
+        "safety_climate": 0.0,
+        "supervisor_support": 0.0,
+        "hazard_awareness": 0.0,
+        "training_access": 0.0,
+        "participation": 0.0
+      },
+      "row_missing_count_distribution": {
+        "0": 180
+      },
+      "pattern_frequencies": {
+        "complete": 180
+      },
+      "complete_case_rows": 180,
+      "complete_case_proportion": 1.0
+    },
+    "sample_selection_limitations": {
+      "population_frame": "NOT ESTIMABLE",
+      "invitation_response_flow": "NOT ESTIMABLE",
+      "exclusion_reasons": "NOT ESTIMABLE",
+      "selection_probabilities": "NOT ESTIMABLE",
+      "valid_weights": "NOT ESTIMABLE",
+      "limitation": "Actual sample-selection bias is not estimable or correctable from the available synthetic public information."
+    },
+    "historical_k6_status": "The historical k=6 silhouette claim was not reproduced in the current audit. Synthetic-data results do not validate or replace that historical claim."
+  }
 }

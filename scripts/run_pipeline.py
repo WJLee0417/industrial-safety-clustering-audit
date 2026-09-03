@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from safety_typology.configuration import load_pipeline_config  # noqa: E402
-from safety_typology.pipeline import analyze  # noqa: E402
+from safety_typology.pipeline import analyze_with_robustness  # noqa: E402
 from safety_typology.reporting import write_aggregate_report  # noqa: E402
 
 
@@ -22,7 +22,7 @@ def main() -> None:
         raise FileNotFoundError(
             "synthetic input is missing; run scripts/generate_synthetic_data.py first"
         )
-    summary = analyze(
+    summary = analyze_with_robustness(
         pd.read_csv(source),
         config,
     )
