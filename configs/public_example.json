@@ -1,13 +1,31 @@
 {
-  "random_seed": 20260903,
-  "candidate_clusters": [2, 3, 4],
-  "stability_resamples": 8,
-  "sample_fraction": 0.8,
+  "input_schema": {
+    "columns": {
+      "sector": {
+        "type": "string",
+        "allowed_values": ["manufacturing", "service"],
+        "missing_allowed": false
+      },
+      "safety_climate": {"type": "float", "minimum": 1.0, "maximum": 5.0, "missing_allowed": false},
+      "supervisor_support": {"type": "float", "minimum": 1.0, "maximum": 5.0, "missing_allowed": false},
+      "hazard_awareness": {"type": "float", "minimum": 1.0, "maximum": 5.0, "missing_allowed": false},
+      "training_access": {"type": "float", "minimum": 1.0, "maximum": 5.0, "missing_allowed": false},
+      "participation": {"type": "float", "minimum": 1.0, "maximum": 5.0, "missing_allowed": false}
+    }
+  },
   "feature_columns": [
     "safety_climate",
     "supervisor_support",
     "hazard_awareness",
     "training_access",
     "participation"
-  ]
+  ],
+  "random_seed": 20260903,
+  "candidate_clusters": [2, 3, 4],
+  "algorithm": {
+    "name": "kmeans",
+    "n_init": 20,
+    "stability_resamples": 8,
+    "sample_fraction": 0.8
+  }
 }

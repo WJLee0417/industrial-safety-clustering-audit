@@ -16,6 +16,8 @@ Inputs are non-incident, numeric, synthetic safety-characteristic variables. The
 
 Silhouette summarizes separation in the constructed feature space. Resampling ARI summarizes agreement with a reference clustering under this particular sampling procedure. Neither metric establishes generalization, fairness, causal validity, or safety impact.
 
+Candidate-count selection is limited to a discovery-stage internal diagnostic. It does not demonstrate that a substantive typology exists, and it is not an accident-risk finding. Train-only validation is deliberately outside this public pipeline's responsibility.
+
 ## Risks and mitigations
 
 Cluster solutions are sensitive to feature construction, scaling, sample composition, missing-data handling, and algorithm configuration. This repository uses a fixed public configuration, neutral labels, forbidden-column validation, synthetic-only tests, and aggregate-only reporting. These controls reduce disclosure and overclaiming risk; they do not make a cluster a stable real-world category.
