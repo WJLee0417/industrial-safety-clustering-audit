@@ -64,3 +64,16 @@ def run_candidate_diagnostics(
             }
         )
     return summary
+
+
+def select_candidate(candidate_metrics: list[dict[str, float | int]]) -> int:
+    """Select a candidate from train-only internal diagnostics and freeze that choice."""
+    if not candidate_metrics:
+        raise ValueError("at least one train-only candidate metric is required")
+    selected = max(candidate_metrics, key=lambda item: (item["silhouette"], item["stability_ari"]))
+    return int(selected["clusters"])
+
+
+def fit_final_cluster_model(matrix: np.ndarray, clusters: int, seed: int, n_init: int) -> KMeans:
+    """Fit the final clustering model on the development/train matrix only."""
+    return KMeans(n_clusters=clusters, n_init=n_init, random_state=seed).fit(matrix)

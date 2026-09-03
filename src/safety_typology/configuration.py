@@ -15,6 +15,7 @@ class AlgorithmSettings:
     n_init: int
     stability_resamples: int
     sample_fraction: float
+    holdout_fraction: float
 
 
 @dataclass(frozen=True)
@@ -31,7 +32,9 @@ class PipelineConfig:
 CONFIG_KEYS = frozenset(
     {"input_schema", "feature_columns", "random_seed", "candidate_clusters", "algorithm"}
 )
-ALGORITHM_KEYS = frozenset({"name", "n_init", "stability_resamples", "sample_fraction"})
+ALGORITHM_KEYS = frozenset(
+    {"name", "n_init", "stability_resamples", "sample_fraction", "holdout_fraction"}
+)
 
 
 def load_pipeline_config(path: Path) -> PipelineConfig:
@@ -63,7 +66,8 @@ def load_pipeline_config(path: Path) -> PipelineConfig:
         raise ValueError("algorithm must be an object")
     if set(algorithm) != ALGORITHM_KEYS:
         raise ValueError(
-            "algorithm must define only name, n_init, stability_resamples, sample_fraction"
+            "algorithm must define only name, n_init, stability_resamples, sample_fraction, "
+            "holdout_fraction"
         )
     if algorithm["name"] != "kmeans":
         raise ValueError("the public clean-room pipeline supports only kmeans")
@@ -80,6 +84,10 @@ def load_pipeline_config(path: Path) -> PipelineConfig:
         "sample_fraction"
     ] <= 1:
         raise ValueError("algorithm sample_fraction must be in (0, 1]")
+    if not isinstance(algorithm["holdout_fraction"], (int, float)) or not 0 < algorithm[
+        "holdout_fraction"
+    ] < 1:
+        raise ValueError("algorithm holdout_fraction must be in (0, 1)")
 
     columns = input_schema["columns"]
     if not set(features).issubset(columns):
@@ -96,5 +104,6 @@ def load_pipeline_config(path: Path) -> PipelineConfig:
             n_init=algorithm["n_init"],
             stability_resamples=algorithm["stability_resamples"],
             sample_fraction=float(algorithm["sample_fraction"]),
+            holdout_fraction=float(algorithm["holdout_fraction"]),
         ),
     )

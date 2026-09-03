@@ -71,7 +71,7 @@ def test_analysis_returns_aggregate_metrics_only() -> None:
     assert result["selected_clusters"] in {2, 3, 4}
     assert len(result["candidate_metrics"]) == 3
     assert "assignments" not in result
-    assert "not an accident prediction" in result["warning"].lower()
+    assert "does not evaluate future accidents" in result["warning"].lower()
 
 
 def test_forbidden_columns_are_rejected() -> None:

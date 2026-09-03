@@ -8,7 +8,18 @@ from collections.abc import Iterable, Mapping
 import pandas as pd
 
 FORBIDDEN_INPUT_FIELDS = {
-    "outcome variables": ("incident", "accident", "injury", "outcome"),
+    "outcome variables": (
+        "incident",
+        "accident",
+        "injury",
+        "outcome",
+        "result",
+        "severity",
+        "fatality",
+        "damage",
+        "claim",
+        "compensation",
+    ),
     "identifier fields": (
         "id",
         "identifier",
@@ -16,8 +27,28 @@ FORBIDDEN_INPUT_FIELDS = {
         "respondent_id",
         "employee_id",
         "record_id",
+        "event_id",
+        "accident_id",
+        "incident_id",
+        "uuid",
+        "person_uuid",
+        "persistent_key",
+        "site_persistent_key",
+        "external_id",
+        "join_key",
     ),
-    "existing cluster labels": ("cluster_label", "cluster", "label"),
+    "existing cluster labels": (
+        "cluster_label",
+        "cluster",
+        "label",
+        "existing_label",
+        "expert_label",
+        "target",
+        "class",
+        "risk_class",
+        "prior_type",
+        "segmentation",
+    ),
 }
 
 
@@ -29,10 +60,27 @@ def _forbidden_columns(columns: Iterable[object]) -> dict[str, list[str]]:
     found: dict[str, list[str]] = {}
     normalized = {_normalized_column(column): str(column) for column in columns}
     for category, blocked_names in FORBIDDEN_INPUT_FIELDS.items():
-        matches = [normalized[name] for name in blocked_names if name in normalized]
+        matches = [
+            original
+            for name, original in normalized.items()
+            if any(
+                name == blocked_name
+                or name.startswith(f"{blocked_name}_")
+                or name.endswith(f"_{blocked_name}")
+                for blocked_name in blocked_names
+            )
+        ]
         if matches:
             found[category] = matches
     return found
+
+
+def _configured_identifier_columns(
+    input_schema: Mapping[str, Mapping[str, object]]
+) -> list[str]:
+    return [
+        column for column, specification in input_schema.items() if specification.get("identifier")
+    ]
 
 
 def validate_public_input(
@@ -42,11 +90,14 @@ def validate_public_input(
 ) -> tuple[str, ...]:
     """Validate a declared synthetic schema and reject outcomes, IDs, and prior labels."""
     forbidden = _forbidden_columns(frame.columns)
+    configured_identifiers = _configured_identifier_columns(input_schema)
+    if configured_identifiers:
+        forbidden["configured identifier fields"] = configured_identifiers
     if forbidden:
         details = "; ".join(
             f"{category}: {', '.join(columns)}" for category, columns in forbidden.items()
         )
-        raise ValueError(f"public pipeline rejects forbidden {details}")
+        raise ValueError(f"forbidden columns detected; public pipeline rejects {details}")
 
     expected_columns = set(input_schema)
     observed_columns = set(frame.columns)
@@ -72,15 +123,17 @@ def validate_public_input(
                 raise ValueError(f"{column} must be a float according to the input schema")
             minimum = specification.get("minimum")
             maximum = specification.get("maximum")
-            if minimum is not None and not frame[column].ge(minimum).all():
+            observed = frame[column].dropna()
+            if minimum is not None and not observed.ge(minimum).all():
                 raise ValueError(f"{column} is below the declared minimum")
-            if maximum is not None and not frame[column].le(maximum).all():
+            if maximum is not None and not observed.le(maximum).all():
                 raise ValueError(f"{column} is above the declared maximum")
         elif expected_type == "string":
             if not pd.api.types.is_string_dtype(frame[column]):
                 raise ValueError(f"{column} must be a string according to the input schema")
             allowed = specification.get("allowed_values")
-            if allowed is not None and not set(frame[column]).issubset(allowed):
+            observed = frame[column].dropna()
+            if allowed is not None and not set(observed).issubset(allowed):
                 raise ValueError(f"{column} contains a value outside the declared input schema")
         else:
             raise ValueError(f"{column} has an unsupported declared input type")

@@ -54,7 +54,13 @@ The pipeline writes only aggregate metrics to `artifacts/public/summary.json`. T
 
 The public workflow is modular: declared-schema validation, internal-only feature preprocessing, internal-only clustering diagnostics, and aggregate report writing have separate responsibilities. The configuration declares only the input schema, feature list, seed, candidate counts, and algorithm settings. Public return values and files contain only aggregate metrics, method metadata, and an interpretation warning; they never contain record assignments, distances, profiles, identifiers, or intermediate matrices.
 
-Candidate-count selection is a discovery-stage internal diagnostic. It does not prove that a substantive type exists and does not establish accident risk. This repository does not implement train-only validation, operational deployment, or real-time monitoring. See the [clean-room pipeline design](docs/CLEANROOM_PIPELINE.md).
+Candidate-count selection is a discovery-stage internal diagnostic. It does not prove that a substantive type exists and does not establish accident risk. This repository implements deterministic train/holdout validation, but not operational deployment or real-time monitoring. See the [clean-room pipeline design](docs/CLEANROOM_PIPELINE.md) and [train-only validation protocol](docs/TRAIN_ONLY_VALIDATION.md).
+
+## Train-only validation boundary
+
+The dataset is deterministically divided into development/train and holdout partitions. All learned preprocessing parameters, category vocabularies, candidate-model diagnostics, candidate selection, and final clustering fit use only the development/train partition. The frozen pipeline then transforms and assigns holdout rows for aggregate consistency diagnostics.
+
+The holdout partition is used only to assess out-of-sample consistency of the preprocessing and clustering procedure. It is not an evaluation of accident prediction or future incident outcomes. No external or future industrial-accident outcome labels are available or used.
 
 ## Core limitations
 

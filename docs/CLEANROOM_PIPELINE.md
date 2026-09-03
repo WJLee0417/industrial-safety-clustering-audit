@@ -10,8 +10,10 @@ This pipeline is built from constructed synthetic input and public configuration
 | --- | --- | --- |
 | `configuration.py` | Parses the declared input schema, features, seed, candidate counts, and algorithm settings. | Rejects unsupported settings. |
 | `input_validation.py` | Rejects outcome variables, identifier fields, existing cluster labels, and schema mismatches. | Never returns input rows. |
-| `preprocessing.py` | Standardizes configured numeric features. | The matrix is internal-only and is not persisted. |
-| `clustering.py` | Computes K-means candidate diagnostics and stability summaries. | Labels and row-level state remain internal; only aggregate metrics leave the module. |
+| `splitting.py` | Creates the deterministic development/train and holdout partitions. | Row membership remains internal and is never serialized. |
+| `preprocessing.py` | Fits imputation, scaling, and category vocabularies on train, then transforms both partitions. | The matrix and fitted values are internal-only and are not persisted. |
+| `clustering.py` | Computes train-only K-means candidate diagnostics, selection, and final fit. | Labels and row-level state remain internal; only aggregate metrics leave the module. |
+| `train_only.py` | Enforces the split → train-only fit → frozen holdout assignment sequence. | Its audit state is internal and has no public serializer. |
 | `reporting.py` | Curates and writes the public JSON report. | Allows only counts, aggregate metrics, method metadata, and a warning. |
 | `pipeline.py` | Coordinates those stages. | Returns the same aggregate-only report shape. |
 
@@ -21,4 +23,4 @@ This pipeline is built from constructed synthetic input and public configuration
 
 ## Interpretation boundary
 
-Candidate-count selection compares internal discovery diagnostics for this constructed input. A selected candidate count is not evidence that a real-world type exists, is stable outside this example, or has any relationship to accident risk. The pipeline intentionally does not implement train-only validation; that is a separate responsibility and is not inferred here.
+Candidate-count selection compares train-only internal discovery diagnostics for this constructed input. A selected candidate count is not evidence that a real-world type exists, is stable outside this example, or has any relationship to accident risk. Holdout diagnostics cannot change the selected candidate or cause a refit.

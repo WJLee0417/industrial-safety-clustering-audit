@@ -28,7 +28,10 @@ def main() -> None:
     )
     destination = ROOT / "artifacts" / "public" / "summary.json"
     write_aggregate_report(summary, destination)
-    print(f"wrote aggregate summary: {destination.relative_to(ROOT)}")
+    print(
+        "wrote aggregate train-only holdout-consistency summary: "
+        f"{destination.relative_to(ROOT)}"
+    )
 
 
 if __name__ == "__main__":

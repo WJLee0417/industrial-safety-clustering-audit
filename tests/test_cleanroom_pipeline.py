@@ -35,7 +35,7 @@ def test_synthetic_input_runs_end_to_end_and_writes_only_aggregate_report(tmp_pa
     assert persisted == report
     assert set(report) == PUBLIC_REPORT_KEYS
     assert report["record_count"] == 40
-    assert report["methods"]["selection_scope"] == "discovery-stage internal diagnostic only"
+    assert report["methods"]["selection_scope"] == "development/train-only internal diagnostic"
 
 
 def test_public_report_has_no_row_level_outputs() -> None:
@@ -50,7 +50,7 @@ def test_public_report_has_no_row_level_outputs() -> None:
         "intermediate_matrix",
     }
     assert prohibited_keys.isdisjoint(_all_keys(report))
-    assert "accident prediction" in report["warning"].lower()
+    assert "does not evaluate future accidents" in report["warning"].lower()
 
 
 @pytest.mark.parametrize(

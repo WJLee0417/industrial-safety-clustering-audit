@@ -26,6 +26,7 @@
     "name": "kmeans",
     "n_init": 20,
     "stability_resamples": 8,
-    "sample_fraction": 0.8
+    "sample_fraction": 0.8,
+    "holdout_fraction": 0.25
   }
 }
