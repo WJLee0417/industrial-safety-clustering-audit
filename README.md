@@ -1,0 +1,64 @@
+# Workplace Safety Survey–Based Safety-Characteristic Typology and Reproducibility Audit
+
+> 산업안전보건 설문 기반 안전특성 유형화 및 재현성 감사
+
+This public-safe, clean-room repository demonstrates a narrow analytical workflow for clustering *survey-based internal safety characteristics*. It is an audit and reproducibility scaffold, not a system for predicting future accidents or ranking individual workplaces.
+
+## Purpose
+
+The repository provides an inspectable baseline for:
+
+- generating a clearly labelled synthetic survey-like dataset;
+- fitting unsupervised typologies from non-incident survey features only;
+- comparing candidate cluster counts with internal validity metrics; and
+- reporting aggregate stability diagnostics without publishing record-level assignments.
+
+The implementation was written independently for this repository. It does not copy prior project code, data, reports, presentations, or restricted materials.
+
+## Verifiable scope and prohibited interpretations
+
+The pipeline uses only constructed safety-characteristic features. It explicitly rejects columns that denote incidents, outcomes, identifiers, or pre-existing cluster labels.
+
+It must **not** be presented as any of the following:
+
+- a future industrial-accident prediction model;
+- evidence that a typology identifies high- or low-risk workplaces;
+- causal evidence that a survey characteristic changes accident outcomes; or
+- an API, MLOps, XAI, surveillance, or production safety service.
+
+Cluster names are intentionally neutral (`Type 1`, `Type 2`, …). Their numeric identity can change across refits, and internal clustering metrics do not establish real-world validity.
+
+## Data policy
+
+Only synthetic data are included. `data/synthetic/survey_example.csv` is generated from documented random distributions; it is not sampled, masked, or derived from a real survey.
+
+Never add raw survey responses, workplace or respondent identifiers, row-level labels, contact information, credentials, internal reports, or original slide decks. Real data, if ever accessed under a separate authorization, must stay outside this repository and must not be used by the public CI workflow.
+
+## Reproduce the public example
+
+Requires Python 3.11 or newer.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.lock
+.\.venv\Scripts\python scripts/generate_synthetic_data.py
+.\.venv\Scripts\python scripts/run_pipeline.py
+.\.venv\Scripts\python scripts/public_safety_check.py
+.\.venv\Scripts\python -m pytest
+.\.venv\Scripts\python -m ruff check .
+```
+
+The pipeline writes only aggregate metrics to `artifacts/public/summary.json`. The output deliberately contains no input rows or record-level cluster assignments.
+
+## Core limitations
+
+- Synthetic results demonstrate software behavior only; they do not validate a substantive finding.
+- Cross-sectional survey measures cannot establish time order or causality.
+- Silhouette, inertia, and resampling agreement are internal diagnostics, not external validity.
+- Missingness, measurement choices, sampling design, scaling, and clustering algorithm choice can materially alter typologies.
+
+## Repository exclusions
+
+This repository excludes raw and restricted data, IDs, row-level outputs, personal information, proprietary or team-only material, original presentations, and any claimed accident-outcome model. See [data governance](docs/DATA_GOVERNANCE.md), [reproduction scope](docs/REPRODUCTION_SCOPE.md), and [ownership guidance](docs/CONTRIBUTION_AND_OWNERSHIP.md).
+
+No license is supplied at this stage because code ownership has not yet been finalized.

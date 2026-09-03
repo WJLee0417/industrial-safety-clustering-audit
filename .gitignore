@@ -1,0 +1,59 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Secrets and local configuration
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+*.secret
+
+# Private, raw, and restricted data locations
+data/raw/
+data/private/
+data/restricted/
+data/processed/
+**/*raw*.csv
+**/*private*.csv
+**/*respondent*.csv
+**/*workplace*.csv
+**/*facility*.csv
+
+# Row-level outputs and large artifacts
+artifacts/private/
+artifacts/local/
+artifacts/**/row_*.csv
+artifacts/**/*labels*.csv
+artifacts/**/*assignments*.csv
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.zip
+*.7z
+*.tar
+*.gz
+*.xlsx
+*.xls
+*.pptx
+*.pdf
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
