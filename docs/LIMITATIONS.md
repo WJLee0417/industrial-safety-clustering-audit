@@ -1,32 +1,27 @@
-# Limitations and non-estimable questions
+# 한계와 추정 불가 질문
 
-## Outcome ground truth and longitudinal linkage
+## 결과 ground truth와 종단 연결
 
-No external or future accident outcome labels are available in the public workflow. No persistent
-longitudinal linkage key is available to connect a survey response to a later outcome. Accident
-prediction performance therefore cannot be evaluated here.
+공개 워크플로에는 외부·미래 사고 결과 라벨이 없습니다. 설문 응답을 이후 결과에 연결할 영구 종단 연결키도 없습니다.
+따라서 이 저장소에서는 사고예측 성능을 평가할 수 없습니다.
 
-## Cluster identifiability and specification sensitivity
+## 군집 식별성과 설정 민감도
 
-Internal clustering diagnostics do not identify a uniquely true partition. Candidate count, seed,
-resampling, sample fraction, scaler, algorithm, and missing-data handling can alter a partition.
-The historical k=6 silhouette claim was not reproduced in the current audit.
+내부 군집 진단값은 유일하게 참인 분할을 식별하지 않습니다. 후보 수, 시드, 재표본, 표본 비율, scaler,
+알고리즘, 결측 처리에 따라 분할이 달라질 수 있습니다. 과거 k=6 silhouette 주장은 현재 감사에서 재현되지 않았습니다.
 
-## Missing data and sample selection
+## 결측과 표본선택
 
-The constructed public input cannot characterize actual missingness or response behavior. Observed
-patterns alone cannot establish MCAR, MAR, or MNAR. Without a population frame, invitation and
-response flow, exclusion reasons, selection probabilities, or valid weights, actual
-sample-selection bias is not estimable or correctable from this repository.
+구성형 공개 입력은 실제 결측이나 응답 행동을 특성화할 수 없습니다. 관측 패턴만으로 MCAR, MAR, MNAR를
+확립할 수 없습니다. 모집단 프레임, 초청·응답 흐름, 탈락 사유, 선택확률, 유효 가중치가 없으면 실제
+표본선택편향을 이 저장소에서 추정하거나 교정할 수 없습니다.
 
-## External validity and synthetic boundary
+## 외부 타당성과 합성 경계
 
-No independent external population or outcome evaluation is provided. Synthetic validation checks
-software behavior, public-output boundaries, and reproducibility; it is not empirical validation
-of a workplace pattern, prevalence, causal effect, or accident-risk relationship.
+독립 외부 모집단 또는 결과 평가가 제공되지 않습니다. 합성 검증은 소프트웨어 동작, 공개 산출물 경계,
+재현성을 점검할 뿐 사업장 패턴, 유병률, 인과 효과, 사고 위험 관계의 실증 검증이 아닙니다.
 
-## Public-release constraints
+## 공개 릴리스 제약
 
-Automated checks cannot make a release decision. Any material proposed for release requires human
-privacy, confidentiality, disclosure, copyright, license, ownership, and contribution review in
-the appropriate controlled process.
+자동 점검은 릴리스 결정을 내릴 수 없습니다. 공개 제안 자료는 적절한 통제 절차에서 개인정보, 기밀성,
+반출, 저작권, 라이선스, 소유권, 기여 검토를 받아야 합니다.

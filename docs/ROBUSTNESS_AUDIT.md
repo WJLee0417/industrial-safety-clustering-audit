@@ -1,17 +1,25 @@
-# Robustness, sensitivity, and missingness audit
+# 강건성·민감도·결측 감사
 
-## Predefined audit dimensions
+## 사전 정의된 감사 차원
 
-The audit uses configuration-defined candidate counts, seeds, resampling methods, sampling fractions, scalers, clustering algorithms, and missing-data strategies. It records aggregate internal silhouette distributions, aggregate cluster sizes with small-cell suppression, partition-agreement summaries only for comparable observations, and safe failure categories. A failed or sensitive configuration is an audit finding, not a reason to remove it.
+감사는 설정에 정의된 후보 수, 시드, 재표본 방법, 표본 비율, scaler, 군집 알고리즘, 결측 처리 전략을
+사용합니다. 집계 내부 silhouette 분포, small-cell 억제가 적용된 집계 군집 크기, 비교 가능한 관측치만의
+분할 일치도 요약, 안전한 실패 범주를 기록합니다. 실패하거나 민감한 설정은 제거 사유가 아니라 감사 결과입니다.
 
-K-means and Gaussian mixture runs support distinct reasonable specification choices. Agglomerative clustering is supported for train-only structure diagnostics when configured, but it has no holdout-assignment path and is not forced into one. No audit run uses holdout rows for fitting, scaler choice, candidate selection, or algorithm choice.
+K-means와 Gaussian mixture 실행은 서로 다른 합리적 설정 선택을 지원합니다. Agglomerative clustering은
+설정 시 train-only 구조 진단에 지원되지만 holdout 할당 경로가 없어 억지로 적용하지 않습니다.
+어떤 감사 실행도 holdout 행을 적합, scaler 선택, 후보 선택, 알고리즘 선택에 사용하지 않습니다.
 
-## Missingness and sample selection
+## 결측과 표본선택
 
-Missingness output is aggregate-only: overall and feature-level rates, row missing-count distribution, suppressed pattern frequencies, and complete-case retention. Complete-case and predefined median-imputation paths are compared without ranking either as inherently better. Synthetic missingness scenarios test code paths only; they do not represent actual response mechanisms.
+결측 산출물은 전체·특성별 비율, 행 결측 수 분포, 억제된 패턴 빈도, complete-case 유지율로 제한됩니다.
+complete-case와 사전 정의된 중앙값 대치 경로는 어느 한쪽을 본질적으로 낫다고 순위 매기지 않고 비교합니다.
+합성 결측 시나리오는 코드 경로만 시험하며 실제 응답 메커니즘을 나타내지 않습니다.
 
-No population frame, invitation/response flow, exclusion reasons, selection probabilities, or valid sample weights are available in this public synthetic repository. Actual sample-selection bias is therefore **NOT ESTIMABLE** and cannot be corrected here.
+이 공개 합성 저장소에는 모집단 프레임, 초청·응답 흐름, 탈락 사유, 선택확률, 유효 표본 가중치가 없습니다.
+따라서 실제 표본선택편향은 **추정 불가**이며 여기서 교정할 수 없습니다.
 
-## Interpretation limits
+## 해석 한계
 
-Adjusted Rand Index means cluster partition agreement or resampling stability only. It is not accuracy or accident-prediction performance. The historical k=6 silhouette claim was not reproduced in the current audit; synthetic results do not validate, replace, or confirm that historical claim.
+Adjusted Rand Index는 군집 분할 일치도 또는 재표본 안정성만 뜻합니다. 정확도나 사고예측 성능이 아닙니다.
+과거 k=6 silhouette 주장은 현재 감사에서 재현되지 않았으며, 합성 결과는 그 과거 주장을 검증·대체·확인하지 않습니다.

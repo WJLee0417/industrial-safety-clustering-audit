@@ -1,32 +1,30 @@
-# Claim governance for public documentation
+# 공개 문서의 주장 거버넌스
 
-## Evidence classes
+## 근거 분류
 
-| Class | Allowed basis | Example boundary |
+| 분류 | 허용 근거 | 예시 경계 |
 | --- | --- | --- |
-| Verified technical fact | Current source, tests, or CI | Train-only fitting is enforced. |
-| Verified public aggregate | Current public artifact and manifest | A metric is reported for the stated synthetic configuration. |
-| Methodological interpretation | Method documentation | ARI summarizes cluster-partition agreement. |
-| Limitation | Missing required evidence or documented boundary | External validity is not established. |
-| Historical claim | Clearly labelled prior claim and current audit status | Historical k=6 was not reproduced. |
-| Portfolio narrative | The preceding evidence classes | The repository demonstrates an audit-first workflow. |
+| 검증된 기술 사실 | 현재 소스, 테스트, CI | train-only 적합이 강제됨 |
+| 검증된 공개 집계 | 현재 공개 산출물과 매니페스트 | 명시된 합성 설정의 지표가 보고됨 |
+| 방법론 해석 | 방법 문서 | ARI는 군집 분할 일치도를 요약함 |
+| 한계 | 필요한 근거 부재 또는 문서화된 경계 | 외부 타당성은 확립되지 않음 |
+| 과거 주장 | 명확히 표시한 과거 주장과 현재 감사 상태 | 과거 k=6은 재현되지 않음 |
+| 포트폴리오 서사 | 앞선 근거 분류 | 저장소는 감사 우선 워크플로를 보임 |
 
-## Review rules
+## 검토 규칙
 
-Do not elevate a synthetic result to an empirical finding. Do not call ARI an accuracy measure, a
-partition a risk grade, or a CI pass evidence of scientific validity. A number must link to the
-current public aggregate artifact and its configuration; otherwise use a limitation or pending
-statement instead.
+합성 결과를 실증 발견으로 높여 말하지 마세요. ARI를 정확도라고 부르거나, 분할을 위험 등급이라고 하거나,
+CI 통과를 과학적 타당성 근거라고 부르지 마세요. 수치는 현재 공개 집계 산출물과 설정으로 연결되어야 하며,
+그렇지 않으면 한계 또는 보류 문구를 사용해야 합니다.
 
-## Required release gates
+## 필수 릴리스 게이트
 
-Before publishing any new material, perform human review for privacy and disclosure, copyright and
-license, team or institutional ownership, and personal contribution provenance. This repository
-does not assert that those reviews have been completed. The automated public-safety check is a
-supporting control, not a substitute for them.
+새 자료를 공개하기 전 개인정보·반출, 저작권·라이선스, 팀·기관 소유권, 개인 기여 provenance를
+사람이 검토해야 합니다. 이 저장소는 해당 검토가 완료되었다고 주장하지 않습니다. 자동 공개 안전 점검은
+보조 통제일 뿐 이를 대체하지 않습니다.
 
-## Authorship and ownership boundary
+## 저작권자와 소유권 경계
 
-Use “current clean-room reconstruction” or “current audit” for work evidenced here. Do not claim
-sole historical authorship, team ownership, or reuse permission without independent confirmation.
-See [contribution and ownership](CONTRIBUTION_AND_OWNERSHIP.md).
+이 저장소에서 근거가 확인되는 작업에는 “현재 clean-room 재구성” 또는 “현재 감사”를 사용하세요.
+독립 확인 없이 과거 단독 저작권, 팀 소유권, 재사용 허가를 주장하지 마세요.
+[기여와 소유권](CONTRIBUTION_AND_OWNERSHIP.md)을 참고하세요.

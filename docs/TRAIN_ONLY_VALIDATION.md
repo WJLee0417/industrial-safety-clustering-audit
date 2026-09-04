@@ -1,29 +1,39 @@
-# Train-only validation protocol
+# Train-only 검증 프로토콜
 
-## Deterministic split and fit boundary
+## 결정적 분할과 적합 경계
 
-The public synthetic dataset is deterministically divided into development/train and holdout partitions using the configured seed and holdout fraction. The public artifact records only the seed, split ratio, and aggregate row counts; it never records row indexes, identifiers, or split membership.
+공개 합성 데이터셋은 설정된 시드와 holdout 비율로 development/train과 holdout 분할로 결정적으로
+나뉩니다. 공개 산출물은 시드, 분할 비율, 집계 행 수만 기록하며 행 인덱스, 식별자, 분할 소속은 기록하지 않습니다.
 
-All learned processing is fitted exclusively on development/train rows:
+모든 학습 처리는 development/train 행에만 적합합니다.
 
-- median imputation statistics;
-- scaling parameters;
-- categorical vocabularies and the unknown-category policy;
-- candidate K-means models and candidate-count selection; and
-- the final K-means model.
+- 중앙값 대치 통계
+- scaling 파라미터
+- 범주 어휘와 미지 범주 정책
+- 후보 K-means 모델과 후보 수 선택
+- 최종 K-means 모델
 
-The resulting preprocessor and selected clustering model are frozen before holdout processing. A holdout-only category maps to an all-zero encoded vector and does not expand the train vocabulary. Holdout values cannot change imputation statistics, scaling parameters, candidate diagnostics, selected candidate count, or final-model parameters.
+생성된 전처리기와 선택된 군집 모델은 holdout 처리 전에 고정됩니다. holdout에만 있는 범주는 모두 0인
+인코딩 벡터로 매핑되며 train 어휘를 확장하지 않습니다. holdout 값은 대치 통계, scaling 파라미터,
+후보 진단값, 후보 수, 최종 모델 파라미터를 바꿀 수 없습니다.
 
-## Holdout semantics
+## Holdout 의미
 
-The holdout partition is used only for out-of-sample consistency diagnostics of the already-defined preprocessing and clustering procedure. It is not an accident-prediction evaluation set, not a future-incident outcome evaluation set, and not a source for selecting a candidate count or changing model settings.
+holdout 분할은 이미 정의된 전처리·군집 절차의 out-of-sample 일관성 진단에만 사용합니다.
+사고예측 평가 세트나 미래 사건 결과 평가 세트가 아니며, 후보 수 선택이나 설정 변경에 사용하지 않습니다.
 
-No external or future industrial-accident outcome labels are available or used. The project does not calculate supervised accuracy, AUC, F1, precision, or recall. Resampling Adjusted Rand Index remains a train-internal partition-agreement diagnostic and is never described as accuracy.
+외부·미래 산업재해 결과 라벨은 존재하지 않으며 사용하지 않습니다. 이 프로젝트는 지도학습 정확도,
+AUC, F1, precision, recall을 계산하지 않습니다. 재표본 Adjusted Rand Index는 train 내부의
+군집 분할 일치도 진단값일 뿐 정확도로 표현하지 않습니다.
 
-## Leakage guard
+## 누수 방지
 
-The executable input validator fails closed when it finds normalized, case-insensitive forbidden names or aliases for outcome variables, identifiers, persistent linkage keys, and existing labels. It also rejects a schema that marks an identifier as configured input. The failure reports the detected column names and categories, but never values.
+실행 가능한 입력 검증기는 결과 변수, 식별자, 영구 연결키, 기존 라벨의 정규화된 대소문자 비구분
+금지 이름·별칭을 찾으면 fail closed로 동작합니다. 식별자가 설정 입력으로 표시된 스키마도 거부합니다.
+오류는 탐지된 열 이름과 범주만 보고하며 값은 보고하지 않습니다.
 
-## Public audit metadata
+## 공개 감사 메타데이터
 
-The public aggregate report contains train and holdout counts, split ratio, seed, feature count, candidate values and selection criterion, selected candidate count, preprocessor method, fit scope, and holdout aggregate assignment counts/proportions. It deliberately excludes row-level assignments, distances, profiles, identifiers, matrices, trained/holdout row lists, and learned numeric statistics.
+공개 집계 보고서에는 train·holdout 수, 분할 비율, 시드, 특성 수, 후보 값·선택 기준, 선택된 후보 수,
+전처리 방법, 적합 범위, holdout 집계 할당 수·비율이 있습니다. 행 단위 할당, 거리, 프로필, 식별자,
+행렬, train·holdout 행 목록, 학습된 수치 통계는 의도적으로 제외합니다.

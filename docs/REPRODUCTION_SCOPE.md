@@ -1,29 +1,37 @@
-# Reproduction scope
+# 재구성 범위
 
-## Claim boundary
+## 주장 경계
 
-This is a clean-room reconstruction of a minimal public workflow informed by a read-only methodological review. It reproduces no prior data, code, numeric result, figure, label, or proprietary artifact.
+이것은 읽기 전용 방법론 검토를 참고한 최소 공개 워크플로의 clean-room 재구성입니다.
+이전 데이터, 코드, 수치 결과, 도표, 라벨, 독점 산출물을 재현하지 않습니다.
 
-The only supported claim is that the included synthetic workflow can be rerun deterministically to produce aggregate internal clustering diagnostics. It does not reproduce or validate results from an inaccessible survey dataset.
+허용되는 유일한 주장은 포함된 합성 워크플로를 결정적으로 다시 실행해 집계 내부 군집 진단값을
+생성할 수 있다는 것입니다. 접근할 수 없는 설문 데이터셋의 결과를 재현하거나 검증하지 않습니다.
 
-## Explicit exclusions
+## 명시적 제외
 
-- No future accident, injury, or incident prediction.
-- No use of accident information as a feature, target, or label.
-- No row-level output, entity ranking, or high-risk designation.
-- No assertion of API, MLOps, XAI, real-time, deployment, or operational capability.
-- No external validity, causal inference, or population prevalence claim.
+- 미래 사고, 부상, 사건 예측 없음
+- 사고 정보의 특성·목표·라벨 사용 없음
+- 행 단위 산출물, 개체 순위, 고위험 지정 없음
+- API, MLOps, XAI, 실시간, 배포, 운영 기능 주장 없음
+- 외부 타당성, 인과 추론, 모집단 유병률 주장 없음
 
-## Validation boundary
+## 검증 경계
 
-Synthetic data can verify deterministic generation, schema conformance, forbidden-column rejection, pipeline execution, aggregate-only output behavior, and reproducibility of this constructed example. It cannot verify properties of actual survey data, including measurement quality, missingness patterns, representativeness, distributional fit, disclosure safety for a proposed release, or real-world performance.
+합성 데이터는 결정적 생성, 스키마 적합성, 금지 열 거부, 파이프라인 실행, 집계 전용 산출물 동작,
+구성형 예시의 재현성을 검증할 수 있습니다. 실제 데이터의 측정 품질, 결측 패턴, 대표성, 분포 적합성,
+제안된 실제 데이터 반출물의 안전성, 현실 성능은 검증할 수 없습니다.
 
-Those actual-data questions may be evaluated only after the required data-use approval and only in an approved controlled environment. They are not public-CI checks and do not authorize importing actual data or any derived restricted parameters into this repository. See [validation boundaries](VALIDATION_BOUNDARIES.md).
+실제 데이터 질문은 필요한 데이터 사용 승인 후 승인된 통제 환경에서만 평가할 수 있습니다.
+이는 공개 CI 점검이 아니며, 실제 데이터 또는 제한 데이터 유래 파라미터를 이 저장소에 가져오는 것을
+허용하지 않습니다. [검증 경계](VALIDATION_BOUNDARIES.md)를 참고하세요.
 
-## Reproducible path
+## 재현 경로
 
-Run the synthetic generator, then the pipeline with `configs/public_example.json`. The random seed and package versions are fixed. Run tests, Ruff, and the public-safety check as shown in the README.
+합성 생성기를 실행한 뒤 `configs/public_example.json`으로 파이프라인을 실행합니다. 난수 시드와
+패키지 버전은 고정되어 있습니다. README에 나온 테스트, Ruff, 공개 안전 점검을 실행하세요.
 
-## Interpretation protocol
+## 해석 규칙
 
-Describe results as *internal safety-characteristic typology diagnostics on synthetic data*. Report feature choices, scaling, candidate counts, seed, sample fraction, and failures or sensitivity findings. Do not translate a cluster into a safety outcome claim.
+결과는 *합성 데이터에서의 내부 안전 특성 유형화 진단값*으로 설명하세요. 특성 선택, scaling,
+후보 수, 시드, 표본 비율, 실패·민감도 결과를 함께 보고하세요. 군집을 안전 결과 주장으로 바꾸지 마세요.

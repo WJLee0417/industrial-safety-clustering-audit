@@ -1,16 +1,19 @@
-# Validation boundaries
+# 검증 경계
 
-## Verifiable with public synthetic data
+## 공개 합성 데이터로 검증 가능한 것
 
-- The synthetic generator is deterministic for a given seed and row count.
-- Generated data conform to the published schema contract and omit forbidden columns.
-- The public pipeline accepts contracted inputs, rejects selected forbidden inputs, and writes aggregate-only diagnostics.
-- The public example can be rerun with the documented dependencies and configuration.
+- 합성 생성기는 주어진 시드와 행 수에서 결정적입니다.
+- 생성 데이터는 공개 스키마 계약을 따르고 금지 열을 포함하지 않습니다.
+- 공개 파이프라인은 계약 입력을 받아들이고, 일부 금지 입력을 거부하며, 집계 전용 진단값을 작성합니다.
+- 문서화된 의존성과 설정으로 공개 예시를 다시 실행할 수 있습니다.
 
-These checks establish behavior of the public, constructed example only.
+이 점검은 공개 구성형 예시의 동작만 입증합니다.
 
-## Verifiable only after actual-data approval
+## 실제 데이터 승인 후에만 검증 가능한 것
 
-The following require active data-use authorization and an approved controlled environment: assessment of actual-data quality; provenance; measurement and missingness behavior; sampling or representativeness; distributional characteristics; fit to the intended population; and disclosure safety of a proposed actual-data-derived aggregate.
+실제 데이터 품질, provenance, 측정·결측 행동, 표본추출·대표성, 분포 특성, 의도한 모집단 적합성,
+제안된 실제 데이터 유래 집계의 반출 안전성은 유효한 데이터 사용 승인과 승인된 통제 환경이 필요합니다.
 
-No approval for controlled actual-data access permits its rows, identifiers, row-level outputs, raw survey material, or parameters estimated from it to be used by this public generator, repository, or CI workflow. These boundaries do not support claims of accident prediction, risk grading, or external validity.
+통제 실제 데이터 접근 승인이 있어도 실제 행, 식별자, 행 단위 산출물, 원시 설문, 여기서 추정된
+파라미터를 공개 생성기, 저장소, CI에 사용할 수 없습니다. 이 경계는 사고예측, 위험 등급,
+외부 타당성 주장을 뒷받침하지 않습니다.

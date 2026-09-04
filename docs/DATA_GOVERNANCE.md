@@ -1,30 +1,42 @@
-# Data governance
+# 데이터 거버넌스
 
-## Data classification
+## 데이터 분류
 
-| Classification | Repository treatment | Boundary |
+| 분류 | 저장소 처리 | 경계 |
 | --- | --- | --- |
-| Public synthetic data | Allowed when it satisfies the [synthetic schema contract](SYNTHETIC_DATA_CONTRACT.md). | Generated only from constructed rules and a documented seed. |
-| Public aggregate outputs | Allowed only after disclosure review. | Must be aggregate-only, method-labelled, and free of small-cell disclosure. |
-| Controlled actual data | Never committed or processed by public CI. | May be handled only in an approved controlled environment under data-use authorization. |
-| Prohibited material | Never allowed in this repository. | Includes identifiers, raw survey data, row-level outputs, secrets, team-only material, and original slides or reports. |
+| 공개 합성 데이터 | [합성 스키마 계약](SYNTHETIC_DATA_CONTRACT.md)을 만족할 때 허용 | 구성 규칙과 문서화된 시드로만 생성 |
+| 공개 집계 산출물 | 반출 검토 후에만 허용 | 집계 전용, 방법 표기, small-cell 반출 위험 없음 |
+| 통제 실제 데이터 | 커밋 및 공개 CI 처리 금지 | 데이터 사용 승인을 받은 통제 환경에서만 취급 |
+| 금지 자료 | 이 저장소에서 항상 금지 | 식별자, 원시 설문, 행 단위 산출물, 비밀정보, 팀 전용 자료, 원본 슬라이드·보고서 포함 |
 
-The synthetic generator is the source of the committed CSV. It uses no source survey row, identifier, or parameter estimated from a restricted dataset.
+합성 생성기는 커밋된 CSV의 유일한 출처입니다. 제한 데이터셋에서 온 설문 행, 식별자, 추정 파라미터를
+사용하지 않습니다.
 
-## Prohibited content
+## 금지 콘텐츠
 
-Do not commit raw survey files, organization/workplace/respondent IDs, contact details, row-level cluster assignments, row-level weights or imputations, incident/outcome fields, credentials, team-only files, original presentations, or internal reports. Do not link a real-data checkout into this repository.
+원시 설문 파일, 조직·사업장·응답자 ID, 연락처, 행 단위 군집 할당, 행 단위 가중치·대치값,
+사고·결과 필드, 자격증명, 팀 전용 파일, 원본 발표자료, 내부 보고서를 커밋하지 마세요.
+실제 데이터 checkout을 이 저장소에 연결하지 마세요.
 
-## Permitted outputs
+## 허용 산출물
 
-`artifacts/public/` can contain aggregate metrics with an explicit method and seed after disclosure review. It must not contain microdata, records, labels, reversible intermediate files, or small cells that could create disclosure risk. Large binary artifacts are ignored by default.
+`artifacts/public/`에는 반출 검토 후 명시적 방법과 시드를 포함한 집계 지표만 둘 수 있습니다.
+마이크로데이터, 레코드, 라벨, 복원 가능한 중간 파일, small-cell 반출 위험이 있는 산출물은 포함할 수 없습니다.
+대형 바이너리 산출물은 기본적으로 무시됩니다.
 
-## Required lineage and disclosure gates
+## 필수 계보·반출 게이트
 
-Before every commit, run `python scripts/public_safety_check.py`, inspect `git status --short`, and review `git diff --cached --name-only`. Complete the [data-lineage template](DATA_LINEAGE_TEMPLATE.md) for any actual-data work and the [public disclosure review checklist](PUBLIC_DISCLOSURE_REVIEW.md) before a public release.
+매 커밋 전에 `python scripts/public_safety_check.py`를 실행하고, `git status --short`와
+`git diff --cached --name-only`를 검토하세요. 실제 데이터 작업에는
+[데이터 계보 템플릿](DATA_LINEAGE_TEMPLATE.md)을, 공개 릴리스 전에는
+[공개 반출 검토 체크리스트](PUBLIC_DISCLOSURE_REVIEW.md)를 완료하세요.
 
-The scripted check blocks selected file types, paths, CSV headers, and obvious secrets. Passing it does **not** establish that privacy, confidentiality, disclosure, intellectual-property, or other rights review is complete; those require human review of the actual content and context.
+스크립트 점검은 일부 파일 형식·경로·CSV 헤더·명백한 비밀정보를 차단합니다. 통과했다고 해서
+개인정보, 기밀성, 반출, 지식재산권 또는 다른 권리 검토가 완료된 것은 아닙니다. 실제 콘텐츠와
+맥락을 사람이 검토해야 합니다.
 
-## Real-data work
+## 실제 데이터 작업
 
-Any future approved analysis of controlled actual data requires a separate controlled environment, data-use authorization, and a disclosure-review process. It is outside this public repository and outside its CI. See [validation boundaries](VALIDATION_BOUNDARIES.md) for what public synthetic data can and cannot verify.
+향후 승인된 통제 실제 데이터 분석에는 별도의 통제 환경, 데이터 사용 승인, 반출 검토 절차가 필요합니다.
+이는 이 공개 저장소와 CI의 범위 밖입니다. 공개 합성 데이터로 검증할 수 있는 범위는
+[검증 경계](VALIDATION_BOUNDARIES.md)를 참고하세요.

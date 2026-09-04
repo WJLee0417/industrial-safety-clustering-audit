@@ -1,16 +1,19 @@
-# Public disclosure review checklist
+# 공개 반출 검토 체크리스트
 
-Complete this human review before publishing a dataset, artifact, code change, issue attachment, release asset, or documentation update. Record the completed review in the appropriate controlled process, not in this public repository when the record itself is restricted.
+데이터셋, 산출물, 코드 변경, 이슈 첨부, 릴리스 자산, 문서 업데이트를 공개하기 전 이 사람 검토를
+완료하세요. 완료 기록 자체가 제한 자료라면 이 공개 저장소가 아닌 적절한 통제 절차에 기록합니다.
 
-- [ ] Confirm the proposed material has its data classification and a documented public-release purpose.
-- [ ] Check for direct and indirect identifiers, including workplace, respondent, employee, record, contact, and quasi-identifier fields.
-- [ ] Check that no raw survey, source extract, or masked actual survey response is included.
-- [ ] Check that no row-level result, assignment, label, weight, imputation, intermediate, or reversible record-level artifact is included.
-- [ ] Review aggregates for small cells, differencing risk, sparse combinations, and any applicable disclosure thresholds.
-- [ ] Check for secrets, credentials, tokens, connection strings, and private configuration.
-- [ ] Check for team-only outputs, internal reports, unpublished analyses, and restricted-derived parameters.
-- [ ] Check that no original slide deck, report, presentation, or source document has been included without separate release clearance.
-- [ ] Review privacy, confidentiality, contractual, copyright, licensing, and other rights constraints in the material's context.
-- [ ] Confirm that any statements about validation stay within the [validation boundary](VALIDATION_BOUNDARIES.md).
+- [ ] 제안 자료의 데이터 분류와 공개 반출 목적을 확인한다.
+- [ ] 사업장, 응답자, 직원, 레코드, 연락처, 준식별자를 포함한 직접·간접 식별자를 점검한다.
+- [ ] 원시 설문, 원천 추출물, 마스킹된 실제 설문 응답이 없는지 점검한다.
+- [ ] 행 단위 결과, 할당, 라벨, 가중치, 대치값, 중간 산출물, 복원 가능한 행 단위 산출물이 없는지 점검한다.
+- [ ] 집계의 small-cell, 차분 공격 위험, 희소 조합, 적용 가능한 반출 임계값을 검토한다.
+- [ ] 비밀정보, 자격증명, 토큰, 연결 문자열, 비공개 설정을 점검한다.
+- [ ] 팀 전용 산출물, 내부 보고서, 미공개 분석, 제한 데이터 유래 파라미터를 점검한다.
+- [ ] 별도 반출 허가 없이 원본 슬라이드, 보고서, 발표자료, 원천 문서가 포함되지 않았는지 점검한다.
+- [ ] 맥락에 맞게 개인정보, 기밀성, 계약, 저작권, 라이선스, 기타 권리 제약을 검토한다.
+- [ ] 모든 검증 관련 문구가 [검증 경계](VALIDATION_BOUNDARIES.md)를 넘지 않는지 확인한다.
 
-The automated `scripts/public_safety_check.py` check is a useful guardrail for selected filenames, paths, headers, and obvious secrets. It cannot complete this review or determine whether context-dependent privacy, disclosure, or rights obligations are satisfied.
+자동 `scripts/public_safety_check.py` 점검은 일부 파일명, 경로, 헤더, 명백한 비밀정보를 대상으로 한
+유용한 보조 통제입니다. 이 점검만으로 맥락 의존적인 개인정보, 반출, 권리 의무 충족 여부를 판단하거나
+이 검토를 완료할 수는 없습니다.
