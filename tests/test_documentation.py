@@ -20,11 +20,13 @@ def test_portfolio_documents_link_only_to_existing_repository_paths() -> None:
 def test_readme_declares_public_scope_and_audit_boundaries() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8").lower()
     required_phrases = (
-        "이 프로젝트는 사고예측 모델이 아닙니다",
+        "what this repository implements",
+        "why audit?",
+        "사고·부상·사업장 위험을 예측하지 않",
         "현재 감사에서 재현되지 않았습니다",
         "군집 분할 일치도",
-        "합성 검증으로 확인 가능한 것",
-        "사람 검토 필요",
+        "synthetic result ≠ empirical industrial-safety finding",
+        "사람의 반출 검토",
     )
     assert all(phrase in readme for phrase in required_phrases)
 
