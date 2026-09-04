@@ -1,0 +1,19 @@
+{
+  "configuration": {
+    "path": "configs/public_example.json",
+    "sha256": "31c1a4f74a24ead10e14a47ebc6a75161caa8db5644bb10070f16254a6004af2"
+  },
+  "public_artifact": {
+    "path": "artifacts/public/summary.json",
+    "sha256": "a937e170e973bd6c69b9f2f81e5534e06bd4aa8d63cc4ac5a81f110a1a7893fe"
+  },
+  "random_seed": 20260903,
+  "runtime": {
+    "python_version": "3.12"
+  },
+  "schema_version": "public-reproducibility-manifest/v1",
+  "synthetic_input": {
+    "path": "data/synthetic/survey_example.csv",
+    "sha256": "306973ff8f2a681bbf9453e79c4a121ed2e64071332260de1301811ed2aa5712"
+  }
+}

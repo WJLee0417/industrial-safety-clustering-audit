@@ -11,13 +11,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version-file: '.python-version'
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -r requirements.lock
       - run: python scripts/generate_synthetic_data.py
         env:
           PYTHONPATH: src
       - run: python scripts/run_pipeline.py
+        env:
+          PYTHONPATH: src
+      - run: python scripts/generate_reproducibility_manifest.py
+        env:
+          PYTHONPATH: src
+      - run: python scripts/verify_reproducibility_manifest.py
         env:
           PYTHONPATH: src
       - run: python scripts/public_safety_check.py
