@@ -1,44 +1,134 @@
-# Workplace Safety Survey–Based Safety-Characteristic Typology and Reproducibility Audit
+# Industrial Safety Survey Typology: Audit-First Portfolio
 
-> 산업안전보건 설문 기반 안전특성 유형화 및 재현성 감사
+> 산업안전보건 설문 특성의 내부 응답 패턴을 비지도 방식으로 유형화하고, 그 절차의
+> 데이터 누수 방지·강건성·민감도·재현성·공개 안전성을 감사하는 프로젝트입니다.
 
-This public-safe, clean-room repository demonstrates a narrow analytical workflow for clustering *survey-based internal safety characteristics*. It is an audit and reproducibility scaffold, not a system for predicting future accidents or ranking individual workplaces.
+> **Scope notice — public repository:** only constructed synthetic data and approved
+> aggregate public artifacts are used. **This is not an accident-prediction model.** It does
+> not predict future accidents, injuries, or workplace risk, and it must not be used for a
+> worker score, workplace ranking, enforcement, insurance, employment, or operational decision.
 
-## Purpose
+## What this project does
 
-The repository provides an inspectable baseline for:
+The public workflow explores internal structure in five constructed, non-incident survey-like
+features. It is a clean-room reconstruction and audit: it rejects prohibited fields, fits learned
+transformations on development/train data only, reports aggregate diagnostics only, and can be
+rerun from a fixed public configuration.
 
-- generating a clearly labelled synthetic survey-like dataset;
-- fitting unsupervised typologies from non-incident survey features only;
-- comparing candidate cluster counts with internal validity metrics; and
-- reporting aggregate stability diagnostics without publishing record-level assignments.
+The central question is not “which cluster is true?” It is whether a candidate partition is
+well-defined enough to describe within the stated configuration, and which assumptions make that
+description change.
 
-The implementation was written independently for this repository. It does not copy prior project code, data, reports, presentations, or restricted materials.
+## What this project does not do
 
-## Verifiable scope and prohibited interpretations
+- It does not estimate accident probability, future outcomes, causality, or a safety-risk level.
+- It has no external or future accident outcome labels and no persistent longitudinal linkage key
+  connecting a survey response to a later outcome. Therefore supervised predictive evaluation is
+  not available in this repository.
+- It does not establish that a substantive real-world typology exists, that a result generalizes,
+  or that a sample represents workplaces beyond this constructed example.
+- It is not a deployed service, production system, real-time monitor, or MLOps claim.
 
-The pipeline uses only constructed safety-characteristic features. It explicitly rejects columns that denote incidents, outcomes, identifiers, or pre-existing cluster labels.
+## Key audit questions
 
-It must **not** be presented as any of the following:
+| Audit question | Current public evidence | Boundary |
+| --- | --- | --- |
+| Are identifiers, outcomes, and existing labels blocked? | [Input validation](src/safety_typology/input_validation.py) and tests | Constructed public inputs only |
+| Is learned state fit on train data only? | [Train-only protocol](docs/TRAIN_ONLY_VALIDATION.md) and tests | Holdout is an aggregate consistency diagnostic only |
+| How does the partition vary across specifications? | [Public audit artifact](artifacts/public/summary.json) | Synthetic data only |
+| Can the workflow be reproduced exactly? | [Manifest](artifacts/public/reproducibility_manifest.json), [verifier](scripts/verify_reproducibility_manifest.py), CI | Public files only |
+| Is the public output safe to release? | [Disclosure checklist](docs/PUBLIC_DISCLOSURE_REVIEW.md) | Automation supports, but does not replace, human review |
 
-- a future industrial-accident prediction model;
-- evidence that a typology identifies high- or low-risk workplaces;
-- causal evidence that a survey characteristic changes accident outcomes; or
-- an API, MLOps, XAI, surveillance, or production safety service.
+## Audit findings status
 
-Cluster names are intentionally neutral (`Type 1`, `Type 2`, …). Their numeric identity can change across refits, and internal clustering metrics do not establish real-world validity.
+### [VERIFIED TECHNICAL FACTS]
 
-## Data policy
+- Train-only preprocessing, candidate selection, and final fit are enforced before aggregate
+  holdout consistency diagnostics. See the [implementation boundary](docs/TRAIN_ONLY_VALIDATION.md).
+- Public outputs exclude record assignments, row distances, profiles, identifiers, and learned
+  intermediate matrices. See [clean-room design](docs/CLEANROOM_PIPELINE.md).
+- CI regenerates the synthetic input and public aggregate, then verifies their allowlisted
+  SHA-256 manifest. See [workflow](.github/workflows/ci.yml) and
+  [integrity contract](docs/REPRODUCIBILITY_AND_INTEGRITY.md).
 
-Only synthetic data are included. `data/synthetic/survey_example.csv` is generated from documented constructed distributions and a fixed seed; it is not sampled, masked, or derived from a real survey. Its columns, types, ranges, missing-value policy, forbidden fields, seed, and generation responsibility are defined in the [synthetic data contract](docs/SYNTHETIC_DATA_CONTRACT.md).
+### [VERIFIED PUBLIC AGGREGATE — SYNTHETIC]
 
-Never add raw survey responses, workplace or respondent identifiers, row-level labels, contact information, credentials, internal reports, or original slide decks. Real data, if ever accessed under a separate authorization, must stay in an approved controlled environment and must not be used by the public CI workflow. Releases require the [public disclosure review checklist](docs/PUBLIC_DISCLOSURE_REVIEW.md); the automated safety check is not a complete privacy or rights review.
+The current [aggregate artifact](artifacts/public/summary.json) was generated from the committed
+synthetic input and `configs/public_example.json` (seed `20260903`). Within this constructed
+configuration, the train-only internal diagnostic selected candidate `k=2`; its recorded
+silhouette is `0.614470` and its recorded resampling partition agreement (ARI) is `1.000000`.
+Candidate `k=3` has a lower recorded silhouette and a lower, more variable partition-agreement
+summary in the same synthetic audit.
 
-## Reproduce the public example
+**Interpretation:** these are internal diagnostics for a constructed example, not empirical
+findings about workplaces. Adjusted Rand Index (ARI) means **cluster-partition agreement /
+resampling stability diagnostic only**; it is not a predictive or risk-performance measure.
 
-The supported interpreter version is defined once in [`.python-version`](.python-version).
-`pyproject.toml` constrains the same Python 3.12 minor version, and CI reads that file
-directly. Install the exact direct dependencies from `requirements.lock`.
+### Historical claim versus current audit
+
+**Historical k=6 silhouette claim: NOT REPRODUCED IN CURRENT AUDIT.** The public audit does not
+validate, replace, or confirm that earlier claim. Synthetic results verify code paths and
+reproducibility only; they do not validate a historical empirical result.
+
+## Robustness, sensitivity, missingness, and sample selection
+
+The predefined public audit varies candidate `k`, random seed, resampling method, sampling
+fraction, scaler, clustering algorithm, and missing-data handling. Its aggregate summary retains
+sensitive and failed configurations rather than presenting a single setting as a natural type.
+The [robustness audit](docs/ROBUSTNESS_AUDIT.md) records the exact scope and interpretation.
+
+| Topic | Public status | Interpretation boundary |
+| --- | --- | --- |
+| Candidate counts | `k=2` and `k=3` audited | A selected configuration is not a true or optimal real-world cluster count. |
+| Seeds, sampling, resampling | Audited in the synthetic workflow | Partition agreement can change with analytic choices. |
+| Scaler and algorithm | Standard/robust scaling; K-means/Gaussian mixture | Different reasonable specifications can yield different partitions. |
+| Missing-data handling | Median-imputation and complete-case code paths audited | Synthetic scenarios test code paths, not an actual missingness mechanism. |
+| Sample selection | **NOT ESTIMABLE** from public synthetic information | No population frame, response flow, exclusion reasons, selection probabilities, or valid weights are available. |
+
+Observed missingness patterns alone cannot determine whether an actual mechanism is MCAR, MAR, or
+MNAR. Without the missing selection evidence listed above, the direction or magnitude of actual
+sample-selection bias cannot be estimated or corrected.
+
+## Synthetic case study
+
+**Table 1. Public audit configuration and output boundary**
+
+| Data | Method | Interpretation scope | Not evidence of |
+| --- | --- | --- | --- |
+| Synthetic, 240 constructed rows | Development/train-only fit; aggregate holdout diagnostics; predefined robustness audit | Demonstrates pipeline behavior and audit workflow | Workplace prevalence, individual profiles, accident risk, or external validity |
+
+The case study exposes no individual response, persistent key, raw survey, or row-level cluster
+assignment. The generated [summary](artifacts/public/summary.json) is an aggregate artifact, not
+a case study of an actual organization.
+
+## Public safety and governance
+
+The automated [public-safety check](scripts/public_safety_check.py) is a guardrail against selected
+blocked locations, file types, headers, and obvious secrets. It does **not** determine whether a
+release satisfies context-dependent privacy, confidentiality, copyright, license, or other rights
+obligations. Complete the [human disclosure review](docs/PUBLIC_DISCLOSURE_REVIEW.md) before any
+publication.
+
+| Required gate | Status in this repository |
+| --- | --- |
+| Privacy and disclosure | Human review required before a release |
+| Copyright and license | No public license until ownership is resolved |
+| Team/institutional ownership | Not independently verified here |
+| Personal contribution | Not asserted without provenance verification |
+
+See [data governance](docs/DATA_GOVERNANCE.md), [claim governance](docs/CLAIM_GOVERNANCE.md), and
+[contribution and ownership guidance](docs/CONTRIBUTION_AND_OWNERSHIP.md).
+
+## Reproducibility
+
+The [manifest](artifacts/public/reproducibility_manifest.json) uses canonical JSON and hashes only
+the allowlisted public synthetic input, configuration, and aggregate summary. The verifier rejects
+unapproved paths, symlink escapes, unexpected public artifacts, actual-data metadata, and volatile
+run metadata. A matching manifest shows public workflow integrity; it does not establish scientific
+validity, privacy approval, or real-data reproducibility.
+
+The supported interpreter version is sourced from [`.python-version`](.python-version); exact
+direct dependencies are in `requirements.lock`. The CI command sequence matches the commands below.
 
 ```powershell
 python -m venv .venv
@@ -52,40 +142,64 @@ python -m venv .venv
 .\.venv\Scripts\python -m ruff check .
 ```
 
-The pipeline writes only aggregate metrics to `artifacts/public/summary.json`. The output deliberately contains no input rows or record-level cluster assignments. The committed reproducibility manifest records SHA-256 digests only for the public synthetic input, public configuration, and aggregate summary. It rejects absolute paths, symlink escapes, unexpected public artifacts, actual-data metadata, and volatile run metadata. These automated checks support reproducibility; they do not replace the required human privacy, disclosure, and rights review.
+## Methodology and limitations
 
-The [reproducibility and integrity contract](docs/REPRODUCIBILITY_AND_INTEGRITY.md) describes
-the manifest allowlist, hash-verification boundary, and the limits of a matching public run.
+The executable path is:
 
-## Clean-room pipeline boundary
+```text
+Synthetic generator → leakage guard → development/train + holdout split
+→ train-only preprocessor → clustering audit → aggregate reporter
+→ public-safety check → manifest verification
+```
 
-The public workflow is modular: declared-schema validation, internal-only feature preprocessing, internal-only clustering diagnostics, and aggregate report writing have separate responsibilities. The configuration declares only the input schema, feature list, seed, candidate counts, and algorithm settings. Public return values and files contain only aggregate metrics, method metadata, and an interpretation warning; they never contain record assignments, distances, profiles, identifiers, or intermediate matrices.
+Read the [methodology](docs/METHODOLOGY.md) for the threat model and audit stages, and the
+[limitations](docs/LIMITATIONS.md) for outcome, linkage, identifiability, missing-data,
+sample-selection, external-validity, synthetic-validation, and release constraints.
 
-Candidate-count selection is a discovery-stage internal diagnostic. It does not prove that a substantive type exists and does not establish accident risk. This repository implements deterministic train/holdout validation, but not operational deployment or real-time monitoring. See the [clean-room pipeline design](docs/CLEANROOM_PIPELINE.md) and [train-only validation protocol](docs/TRAIN_ONLY_VALIDATION.md).
+### Synthetic validation versus future approved analysis
 
-## Train-only validation boundary
+| Synthetic validation can verify | Requires approved controlled actual-data access and release review |
+| --- | --- |
+| Schema and forbidden-column rejection; train-only fit; code paths; deterministic seed behavior; aggregate-only reporting; manifest and CI execution | Empirical cluster descriptions; actual missingness; sample selection; real-data robustness; approved aggregate case studies; any proposed actual-data release |
 
-The dataset is deterministically divided into development/train and holdout partitions. All learned preprocessing parameters, category vocabularies, candidate-model diagnostics, candidate selection, and final clustering fit use only the development/train partition. The frozen pipeline then transforms and assigns holdout rows for aggregate consistency diagnostics.
+Authorization for controlled access would not permit actual rows, identifiers, raw survey material,
+or restricted-derived parameters in this public repository or CI workflow.
 
-The holdout partition is used only to assess out-of-sample consistency of the preprocessing and clustering procedure. It is not an evaluation of accident prediction or future incident outcomes. No external or future industrial-accident outcome labels are available or used.
+## Portfolio narrative and contribution boundary
 
-## Robustness and sensitivity audit
+This portfolio demonstrates an audit-first analysis practice: the project makes the analysis
+boundary, evidence trail, and uncertainty visible alongside the public workflow. It does not claim
+unverified personal authorship of historical or team work. The current public clean-room code,
+tests, artifacts, and documentation are the auditable evidence; any personal or team attribution
+requires separate provenance and ownership verification.
 
-Cluster robustness is assessed across predefined candidate counts, random seeds, resampling settings, sampling fractions, scalers, clustering algorithms, and missing-data strategies. Each audit run uses development/train rows only; audit findings cannot alter the frozen holdout procedure or selected model.
+## My contribution
 
-Adjusted Rand Index, when comparable rows exist, is used only as a cluster-partition agreement or resampling-stability diagnostic. Sensitivity analyses compare predefined processing and clustering specifications; they do not measure accident-prediction performance. Without a population frame, invitation/response flow, exclusion reasons, selection probabilities, or valid weights, the magnitude and direction of sample-selection bias cannot be estimated or corrected.
+Historical individual, team, and ownership contributions are **not independently verified** in
+this public repository. This documentation therefore claims only the currently inspectable
+clean-room reconstruction and audit evidence, not sole authorship of past work or authority to
+reuse it. Any portfolio attribution should be reviewed against the applicable provenance and
+ownership records before publication.
 
-The historical k=6 silhouette claim was not reproduced in the current audit. Synthetic-data results do not validate or replace that historical claim. See [robustness audit methodology](docs/ROBUSTNESS_AUDIT.md).
+## Repository structure
 
-## Core limitations
+```text
+configs/                 public schema and audit configuration
+data/synthetic/          constructed public input only
+src/safety_typology/     validation, fitting, clustering, reporting, reproducibility modules
+scripts/                 generation, pipeline, safety, and manifest commands
+artifacts/public/        aggregate summary and reproducibility manifest
+tests/                   synthetic-only behavioral and documentation tests
+docs/                    methods, governance, boundaries, and limitations
+.github/workflows/       public synthetic workflow CI
+```
 
-- Synthetic results demonstrate software behavior only; they do not validate a substantive finding.
-- Cross-sectional survey measures cannot establish time order or causality.
-- Silhouette, inertia, and resampling agreement are internal diagnostics, not external validity.
-- Missingness, measurement choices, sampling design, scaling, and clustering algorithm choice can materially alter typologies.
+## Evidence index
 
-## Repository exclusions
-
-This repository excludes raw and restricted data, IDs, row-level outputs, personal information, proprietary or team-only material, original presentations, and any claimed accident-outcome model. See [data governance](docs/DATA_GOVERNANCE.md), the [schema contract](docs/SYNTHETIC_DATA_CONTRACT.md), [validation boundaries](docs/VALIDATION_BOUNDARIES.md), [reproduction scope](docs/REPRODUCTION_SCOPE.md), and [ownership guidance](docs/CONTRIBUTION_AND_OWNERSHIP.md).
-
-No license is supplied at this stage because code ownership has not yet been finalized.
+| Claim class | Evidence |
+| --- | --- |
+| Verified technical fact | [Source](src/safety_typology/), [tests](tests/), [CI](.github/workflows/ci.yml) |
+| Verified aggregate finding | [Public summary](artifacts/public/summary.json) and [manifest](artifacts/public/reproducibility_manifest.json) |
+| Methodological interpretation | [Methodology](docs/METHODOLOGY.md) and [model card](docs/MODEL_CARD.md) |
+| Limitation or not-estimable question | [Limitations](docs/LIMITATIONS.md) and [validation boundary](docs/VALIDATION_BOUNDARIES.md) |
+| Historical claim | [Robustness audit](docs/ROBUSTNESS_AUDIT.md) |
