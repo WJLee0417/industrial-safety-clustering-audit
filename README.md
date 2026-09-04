@@ -36,19 +36,26 @@ Never add raw survey responses, workplace or respondent identifiers, row-level l
 
 ## Reproduce the public example
 
-Requires Python 3.11 or newer.
+The supported interpreter version is defined once in [`.python-version`](.python-version).
+`pyproject.toml` constrains the same Python 3.12 minor version, and CI reads that file
+directly. Install the exact direct dependencies from `requirements.lock`.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.lock
 .\.venv\Scripts\python scripts/generate_synthetic_data.py
 .\.venv\Scripts\python scripts/run_pipeline.py
+.\.venv\Scripts\python scripts/generate_reproducibility_manifest.py
+.\.venv\Scripts\python scripts/verify_reproducibility_manifest.py
 .\.venv\Scripts\python scripts/public_safety_check.py
 .\.venv\Scripts\python -m pytest
 .\.venv\Scripts\python -m ruff check .
 ```
 
-The pipeline writes only aggregate metrics to `artifacts/public/summary.json`. The output deliberately contains no input rows or record-level cluster assignments.
+The pipeline writes only aggregate metrics to `artifacts/public/summary.json`. The output deliberately contains no input rows or record-level cluster assignments. The committed reproducibility manifest records SHA-256 digests only for the public synthetic input, public configuration, and aggregate summary. It rejects absolute paths, symlink escapes, unexpected public artifacts, actual-data metadata, and volatile run metadata. These automated checks support reproducibility; they do not replace the required human privacy, disclosure, and rights review.
+
+The [reproducibility and integrity contract](docs/REPRODUCIBILITY_AND_INTEGRITY.md) describes
+the manifest allowlist, hash-verification boundary, and the limits of a matching public run.
 
 ## Clean-room pipeline boundary
 
