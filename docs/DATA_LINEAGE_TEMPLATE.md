@@ -1,24 +1,28 @@
-# Controlled actual-data lineage template
+# 통제 실제 데이터 계보 템플릿
 
-Use this template only for an approved actual-data activity in its controlled environment. Do not place completed lineage records, actual values, identifiers, or row-level extracts in this public repository.
+이 템플릿은 승인된 실제 데이터 활동을 해당 통제 환경에서만 기록할 때 사용합니다.
+완료된 계보 기록, 실제 값, 식별자, 행 단위 추출물을 이 공개 저장소에 두지 마세요.
 
-## Activity record
+## 활동 기록
 
-- Activity identifier: `[controlled-environment reference]`
-- Purpose and approved analytical question: `[describe without copying data]`
-- Data classification: `Controlled actual data`
-- Data-use authorization reference and expiry: `[controlled record]`
-- Controlled environment reference: `[approved environment]`
-- Authorized roles: `[roles only; no personal information]`
-- Source-system reference: `[controlled record]`
-- Access date range: `[date range]`
-- Approved transformations and aggregate outputs: `[controlled record]`
-- Retention, deletion, and audit requirements: `[controlled record]`
+- 활동 식별자: `[통제 환경 참조]`
+- 목적과 승인된 분석 질문: `[데이터를 복사하지 않고 기술]`
+- 데이터 분류: `통제 실제 데이터`
+- 데이터 사용 승인 참조 및 만료일: `[통제 기록]`
+- 통제 환경 참조: `[승인된 환경]`
+- 승인 역할: `[개인정보 없는 역할만]`
+- 원천 시스템 참조: `[통제 기록]`
+- 접근 날짜 범위: `[날짜 범위]`
+- 승인된 변환과 집계 산출물: `[통제 기록]`
+- 보존, 삭제, 감사 요구사항: `[통제 기록]`
 
-## Lineage gate
+## 계보 게이트
 
-Before data access, confirm that the authorization is active and that the environment is approved for the stated data classification. Record each transfer, transformation, and output only in the controlled record system. No actual data, identifiers, row-level results, restricted-derived parameters, or approval evidence may be copied into this public repository.
+데이터 접근 전, 승인이 유효하고 해당 데이터 분류에 맞는 환경이 승인되었는지 확인하세요.
+모든 전송·변환·산출물은 통제 기록 시스템에만 기록합니다. 실제 데이터, 식별자, 행 단위 결과,
+제한 데이터 유래 파라미터, 승인 근거를 이 공개 저장소에 복사할 수 없습니다.
 
-## Release linkage
+## 반출 연계
 
-If an aggregate output is proposed for public release, create a separate disclosure-review record using [the public disclosure review checklist](PUBLIC_DISCLOSURE_REVIEW.md). Approval to use actual data is not by itself approval to publish any output.
+집계 산출물을 공개 반출하려면 [공개 반출 검토 체크리스트](PUBLIC_DISCLOSURE_REVIEW.md)를 사용해
+별도의 반출 검토 기록을 만드세요. 실제 데이터 사용 승인은 어떤 산출물의 공개 승인도 의미하지 않습니다.

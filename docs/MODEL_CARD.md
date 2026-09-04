@@ -1,25 +1,30 @@
-# Model card: synthetic safety-characteristic typology audit
+# 모델 카드: 합성 안전 특성 유형화 감사
 
-## Intended use
+## 의도된 용도
 
-The demonstrator standardizes five synthetic survey-like features, runs K-means for several candidate counts, and reports aggregate silhouette and resampling adjusted-Rand-index diagnostics. Its intended use is code review and reproducibility education.
+이 시연기는 다섯 가지 합성 설문 유사 특성을 표준화하고 여러 후보 수에 K-means를 실행하며,
+집계 silhouette과 재표본 Adjusted Rand Index 진단값을 보고합니다. 목적은 코드 검토와 재현성 교육입니다.
 
-## Not intended for use
+## 의도되지 않은 용도
 
-It is not an accident predictor, a causal model, a workplace risk score, a screening tool, or a basis for enforcement, insurance, employment, funding, or operational decisions.
+사고 예측기, 인과 모델, 사업장 위험 점수, 선별 도구, 규제·보험·고용·자금·운영 의사결정의 근거가 아닙니다.
 
-## Inputs and outputs
+## 입력과 출력
 
-Inputs are non-incident, numeric, synthetic safety-characteristic variables. The public output is a JSON summary containing counts and aggregate candidate metrics. Record-level assignments are intentionally not returned or written.
+입력은 사고 정보가 아닌 수치형 합성 안전 특성 변수입니다. 공개 출력은 개수와 집계 후보 지표를 담은 JSON
+요약입니다. 레코드 단위 할당은 의도적으로 반환하거나 작성하지 않습니다.
 
-## Evaluation
+## 평가
 
-Silhouette summarizes separation in the constructed feature space. Resampling ARI summarizes agreement with a reference clustering under this particular sampling procedure. Neither metric establishes generalization, fairness, causal validity, or safety impact.
+silhouette은 구성형 특성 공간에서의 분리를 요약합니다. 재표본 ARI는 특정 표본추출 절차에서 기준 군집과의
+일치도를 요약합니다. 어느 지표도 일반화, 공정성, 인과 타당성, 안전 영향을 확립하지 않습니다.
 
-Candidate-count selection is limited to a discovery-stage internal diagnostic. It does not demonstrate that a substantive typology exists, and it is not an accident-risk finding.
+후보 수 선택은 발견 단계 내부 진단에 한정됩니다. 실질적 유형의 존재나 사고 위험 결과를 보이지 않습니다.
+파이프라인은 구성형 입력을 development/train·holdout으로 결정적으로 나누며, 전처리·후보 선택·최종 적합은
+development/train만 사용합니다. holdout은 집계 out-of-sample 일관성 진단에만 사용하며 미래 사고를 평가하지 않습니다.
 
-The pipeline now splits constructed input deterministically into development/train and holdout partitions. Preprocessing, candidate selection, and final clustering fit use development/train only. Holdout is used only for aggregate out-of-sample consistency diagnostics; it does not evaluate future accidents or incident outcomes.
+## 위험과 완화
 
-## Risks and mitigations
-
-Cluster solutions are sensitive to feature construction, scaling, sample composition, missing-data handling, and algorithm configuration. This repository uses a fixed public configuration, neutral labels, forbidden-column validation, synthetic-only tests, and aggregate-only reporting. These controls reduce disclosure and overclaiming risk; they do not make a cluster a stable real-world category.
+군집 해법은 특성 구성, scaling, 표본 구성, 결측 처리, 알고리즘 설정에 민감합니다. 이 저장소는 고정 공개 설정,
+중립 라벨, 금지 열 검증, 합성 전용 테스트, 집계 전용 보고를 사용합니다. 이 통제는 반출·과장 위험을 줄일 뿐,
+군집을 안정적인 현실 범주로 만들지는 않습니다.

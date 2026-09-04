@@ -1,45 +1,37 @@
-# Methodology: public synthetic typology audit
+# 방법론: 공개 합성 유형화 감사
 
-## Research question and analysis scope
+## 연구 질문과 분석 범위
 
-The public workflow asks whether a constructed configuration can be executed, audited, and
-reproduced while keeping a strict separation between aggregate diagnostics and prohibited
-record-level information. It explores internal structure in synthetic non-incident survey-like
-features; it does not ask whether an accident will occur.
+공개 워크플로는 구성형 설정을 실행·감사·재현하면서 집계 진단값과 금지된 행 단위 정보의 엄격한 분리를
+유지할 수 있는지를 묻습니다. 합성 사고 비관련 설문 유사 특성의 내부 구조를 탐색하며, 사고 발생 여부를 묻지 않습니다.
 
-## Data and public-output boundary
+## 데이터와 공개 산출물 경계
 
-Only the contracted synthetic CSV, public configuration, aggregate JSON summary, and public
-manifest are in scope. Actual rows, identifiers, raw survey material, outcome variables,
-restricted-derived parameters, and row-level outputs remain outside the public workflow.
+계약된 합성 CSV, 공개 설정, 집계 JSON 요약, 공개 매니페스트만 범위에 있습니다. 실제 행, 식별자,
+원시 설문, 결과 변수, 제한 데이터 유래 파라미터, 행 단위 산출물은 공개 워크플로 밖에 남습니다.
 
-## Leakage threat model and train-only fit
+## 누수 위협 모델과 train-only 적합
 
-The input validator rejects identifiers, persistent linkage keys, outcome variables, and existing
-cluster labels. A deterministic development/train and holdout split is made before learned state is
-created. Imputation, scaling, category vocabularies, candidate diagnostics, candidate selection,
-and final clustering fit use development/train rows only. The frozen fit assigns holdout rows only
-to produce aggregate consistency diagnostics. See [the detailed protocol](TRAIN_ONLY_VALIDATION.md).
+입력 검증기는 식별자, 영구 연결키, 결과 변수, 기존 군집 라벨을 거부합니다. 학습 상태를 만들기 전에
+결정적인 development/train·holdout 분할을 수행합니다. 대치, scaling, 범주 어휘, 후보 진단값,
+후보 선택, 최종 군집 적합은 development/train 행만 사용합니다. 고정된 적합은 집계 일관성 진단만 만들기 위해
+holdout 행을 할당합니다. [상세 프로토콜](TRAIN_ONLY_VALIDATION.md)을 참고하세요.
 
-## Candidate clustering and internal diagnostics
+## 후보 군집과 내부 진단
 
-Candidate counts are compared with train-internal silhouette and resampling partition agreement.
-ARI denotes agreement between cluster partitions under the stated resampling procedure. It is not a
-prediction-performance or risk-performance measure. A selected candidate is a reference
-configuration for this audit, not proof of a natural or substantive type.
+후보 수는 train 내부 silhouette과 재표본 분할 일치도로 비교합니다. ARI는 명시된 재표본 절차에서
+군집 분할 간 일치도를 뜻합니다. 예측·위험 성능 척도가 아닙니다. 선택된 후보는 이 감사의 참조 설정일 뿐,
+자연적이거나 실질적인 유형의 증거가 아닙니다.
 
-## Robustness, sensitivity, missingness, and selection
+## 강건성·민감도·결측·표본선택
 
-The audit predefines candidate counts, seeds, resampling methods, sampling fractions, scalers,
-algorithms, and missing-data handling. It records aggregate summaries and safe failures without
-using holdout rows to choose a configuration. Synthetic missingness scenarios validate code paths;
-they do not identify an actual missingness mechanism. Actual sample-selection bias is not estimable
-without a population frame, invitation/response flow, exclusion reasons, selection probabilities,
-or valid weights.
+감사는 후보 수, 시드, 재표본 방법, 표본 비율, scaler, 알고리즘, 결측 처리 방식을 사전 정의합니다.
+holdout 행을 설정 선택에 쓰지 않고 집계 요약과 안전한 실패를 기록합니다. 합성 결측 시나리오는 코드 경로를
+검증할 뿐 실제 결측 메커니즘을 식별하지 않습니다. 모집단 프레임, 초청·응답 흐름, 탈락 사유, 선택확률,
+유효 가중치 없이는 실제 표본선택편향을 추정할 수 없습니다.
 
-## Reproducibility and interpretation boundary
+## 재현성과 해석 경계
 
-The public manifest binds the committed synthetic input, public configuration, and aggregate report
-to SHA-256 digests. It verifies a rerun of this constructed workflow, not empirical correctness,
-external validity, disclosure approval, or a historical result. The previously reported k=6
-silhouette finding was not reproduced in the current audit.
+공개 매니페스트는 커밋된 합성 입력, 공개 설정, 집계 보고서를 SHA-256 digest로 연결합니다. 이는 구성형
+워크플로의 재실행만 검증하며, 실증 정확성, 외부 타당성, 반출 승인, 과거 결과를 검증하지 않습니다.
+과거 k=6 silhouette 결과는 현재 감사에서 재현되지 않았습니다.

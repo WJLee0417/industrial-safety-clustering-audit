@@ -1,17 +1,22 @@
-# Contribution and ownership
+# 기여와 소유권
 
-## Clean-room contribution rule
+## Clean-room 기여 규칙
 
-Contributors must write code and documentation independently. Do not paste, port, or substantially paraphrase code, proprietary analyses, original reports, slides, datasets, or team-only materials whose public license or ownership is uncertain.
+기여자는 코드와 문서를 독립적으로 작성해야 합니다. 공개 라이선스나 소유권이 불확실한 코드, 독점 분석,
+원본 보고서, 슬라이드, 데이터셋, 팀 전용 자료를 붙여넣거나 이식하거나 실질적으로 바꾸어 쓰지 마세요.
 
-## Required contribution checks
+## 필수 기여 점검
 
-Before proposing a change, confirm that you have authority to contribute it, that it contains no restricted or personal data, and that it fits the scope in `REPRODUCTION_SCOPE.md`. Run the safety check, tests, and static analysis. Describe any new dependency and its purpose.
+변경을 제안하기 전, 기여 권한이 있고 제한·개인 데이터가 없으며 `REPRODUCTION_SCOPE.md` 범위에 맞는지
+확인하세요. 안전 점검, 테스트, 정적 분석을 실행하세요. 새 의존성이 있으면 목적을 설명하세요.
 
-## Ownership status
+## 소유권 상태
 
-No open-source license is included while ownership and contribution rights are being clarified. A contribution does not grant permission to reuse external or jointly created work. Maintainers must resolve ownership and choose an appropriate license before publishing a release.
+소유권과 기여 권리가 명확해질 때까지 공개 소스 라이선스를 포함하지 않습니다. 기여했다고 해서 외부 또는
+공동 제작물을 재사용할 허가를 얻는 것은 아닙니다. 유지관리자는 릴리스를 공개하기 전에 소유권을 해결하고
+적절한 라이선스를 선택해야 합니다.
 
-## Review expectations
+## 검토 기대사항
 
-Reviewers should reject changes that introduce real-data paths, secrets, record-level artifacts, outcome-prediction claims, or unsupported claims of deployment. Report ownership uncertainty rather than trying to solve it by copying an existing implementation.
+실제 데이터 경로, 비밀정보, 레코드 단위 산출물, 결과 예측 주장, 근거 없는 배포 주장을 넣는 변경은 거부해야 합니다.
+기존 구현을 복사해 해결하려 하지 말고 소유권 불확실성을 보고하세요.

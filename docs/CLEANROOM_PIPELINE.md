@@ -1,26 +1,32 @@
-# Clean-room audit pipeline
+# Clean-room 감사 파이프라인
 
-## Independent public workflow
+## 독립적인 공개 워크플로
 
-This pipeline is built from constructed synthetic input and public configuration only. It does not reuse prior-project code, data, reports, numerical results, or restricted-derived parameters. Its purpose is reproducible software behavior and aggregate diagnostic review, not accident prediction, risk grading, production deployment, or real-time monitoring.
+이 파이프라인은 구성형 합성 입력과 공개 설정만으로 구성됩니다. 이전 프로젝트 코드, 데이터, 보고서,
+수치 결과, 제한 데이터 유래 파라미터를 재사용하지 않습니다. 목적은 재현 가능한 소프트웨어 동작과
+집계 진단 검토이며, 사고예측, 위험 등급, 운영 배포, 실시간 모니터링이 아닙니다.
 
-## Module responsibilities
+## 모듈 책임
 
-| Module | Responsibility | Public boundary |
+| 모듈 | 책임 | 공개 경계 |
 | --- | --- | --- |
-| `configuration.py` | Parses the declared input schema, features, seed, candidate counts, and algorithm settings. | Rejects unsupported settings. |
-| `input_validation.py` | Rejects outcome variables, identifier fields, existing cluster labels, and schema mismatches. | Never returns input rows. |
-| `splitting.py` | Creates the deterministic development/train and holdout partitions. | Row membership remains internal and is never serialized. |
-| `preprocessing.py` | Fits imputation, scaling, and category vocabularies on train, then transforms both partitions. | The matrix and fitted values are internal-only and are not persisted. |
-| `clustering.py` | Computes train-only K-means candidate diagnostics, selection, and final fit. | Labels and row-level state remain internal; only aggregate metrics leave the module. |
-| `train_only.py` | Enforces the split → train-only fit → frozen holdout assignment sequence. | Its audit state is internal and has no public serializer. |
-| `reporting.py` | Curates and writes the public JSON report. | Allows only counts, aggregate metrics, method metadata, and a warning. |
-| `pipeline.py` | Coordinates those stages. | Returns the same aggregate-only report shape. |
+| `configuration.py` | 선언된 입력 스키마, 특성, 시드, 후보 수, 알고리즘 설정을 파싱 | 지원하지 않는 설정 거부 |
+| `input_validation.py` | 결과 변수, 식별자 필드, 기존 군집 라벨, 스키마 불일치 거부 | 입력 행을 반환하지 않음 |
+| `splitting.py` | 결정적인 development/train·holdout 분할 생성 | 행 소속은 내부에만 있고 직렬화하지 않음 |
+| `preprocessing.py` | train에 대치·scaling·범주 어휘를 적합한 뒤 두 분할을 변환 | 행렬과 적합 값은 저장하지 않음 |
+| `clustering.py` | train-only K-means 후보 진단, 선택, 최종 적합 수행 | 라벨·행 단위 상태는 내부에 남고 집계 지표만 나감 |
+| `train_only.py` | 분할 → train-only 적합 → 고정 holdout 할당 순서 강제 | 감사 상태의 공개 serializer 없음 |
+| `reporting.py` | 공개 JSON 보고서를 선별·작성 | 개수, 집계 지표, 방법 메타데이터, 경고만 허용 |
+| `pipeline.py` | 위 단계를 조정 | 동일한 집계 전용 보고 형태 반환 |
 
-## Configuration boundary
+## 설정 경계
 
-`configs/public_example.json` contains only the input schema, feature list, random seed, candidate cluster counts, and K-means/internal-diagnostic settings. It does not contain data locations beyond the repository's fixed public script path, row-level filters, target variables, training partitions, deployment settings, or private credentials.
+`configs/public_example.json`에는 입력 스키마, 특성 목록, 난수 시드, 후보 군집 수,
+K-means/내부 진단 설정만 있습니다. 고정된 공개 스크립트 경로 외 데이터 위치, 행 단위 필터,
+목표 변수, training partition, 배포 설정, 비공개 자격증명은 포함하지 않습니다.
 
-## Interpretation boundary
+## 해석 경계
 
-Candidate-count selection compares train-only internal discovery diagnostics for this constructed input. A selected candidate count is not evidence that a real-world type exists, is stable outside this example, or has any relationship to accident risk. Holdout diagnostics cannot change the selected candidate or cause a refit.
+후보 수 선택은 이 구성형 입력의 train-only 내부 발견 진단값을 비교합니다. 선택된 후보 수는
+실제 세계 유형의 존재, 이 예시 밖 안정성, 사고 위험과의 관계를 뜻하지 않습니다.
+holdout 진단값은 선택된 후보를 바꾸거나 재적합을 일으키지 않습니다.
