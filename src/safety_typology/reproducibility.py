@@ -9,7 +9,8 @@ from pathlib import Path
 from typing import Any
 
 MANIFEST_RELATIVE_PATH = Path("artifacts/public/reproducibility_manifest.json")
-MANIFEST_SCHEMA_VERSION = "public-reproducibility-manifest/v1"
+# v2 hashes LF text. v1 recorded the checkout's platform-dependent bytes.
+MANIFEST_SCHEMA_VERSION = "public-reproducibility-manifest/v2"
 PUBLIC_WORKFLOW_FILES = {
     "synthetic_input": Path("data/synthetic/survey_example.csv"),
     "configuration": Path("configs/public_example.json"),
@@ -79,8 +80,13 @@ def _sha256(root: Path, relative_path: Path) -> str:
         raise ValueError(f"required public workflow file is missing: {relative_path}")
     digest = hashlib.sha256()
     with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
+        # Binary iteration preserves the final newline and never splits a CRLF pair.
+        for line in handle:
+            if line.endswith(b"\r\n"):
+                line = line[:-2] + b"\n"
+            if b"\r" in line:
+                raise ValueError(f"unexpected bare CR in public text file: {relative_path}")
+            digest.update(line)
     return digest.hexdigest()
 
 
@@ -136,7 +142,9 @@ def write_manifest(root: Path) -> Path:
     """Write the canonical manifest after public generation and pipeline execution."""
     destination = _repository_path(root, MANIFEST_RELATIVE_PATH)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(canonical_json_text(build_manifest(root)), encoding="utf-8")
+    destination.write_text(
+        canonical_json_text(build_manifest(root)), encoding="utf-8", newline="\n"
+    )
     return destination
 
 

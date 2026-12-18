@@ -13,7 +13,7 @@ from safety_typology.synthetic import make_synthetic_survey  # noqa: E402
 
 def main() -> None:
     destination = ROOT / "data" / "synthetic" / "survey_example.csv"
-    make_synthetic_survey().to_csv(destination, index=False)
+    make_synthetic_survey().to_csv(destination, index=False, lineterminator="\n")
     print(f"wrote synthetic example: {destination.relative_to(ROOT)}")
 
 

@@ -1,0 +1,222 @@
+{
+  "baseline": {
+    "equal_to_committed_json": true,
+    "lf_sha256": "5be56d05d5fb4ba39dc5857ce67c540150da0a4860f5091d32e1bdbacaad3015",
+    "runs": 2
+  },
+  "extended_candidates": {
+    "metrics": [
+      {
+        "k": 2,
+        "silhouette": {
+          "baseline": 0.61447,
+          "max": 0.624202,
+          "min": 0.601707
+        },
+        "stability_ari": {
+          "baseline": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      },
+      {
+        "k": 3,
+        "silhouette": {
+          "baseline": 0.364205,
+          "max": 0.401043,
+          "min": 0.364205
+        },
+        "stability_ari": {
+          "baseline": 0.699708,
+          "max": 0.925695,
+          "min": 0.692866
+        }
+      },
+      {
+        "k": 4,
+        "silhouette": {
+          "baseline": 0.172986,
+          "max": 0.188339,
+          "min": 0.169653
+        },
+        "stability_ari": {
+          "baseline": 0.660373,
+          "max": 0.865736,
+          "min": 0.620269
+        }
+      },
+      {
+        "k": 5,
+        "silhouette": {
+          "baseline": 0.179392,
+          "max": 0.188757,
+          "min": 0.168653
+        },
+        "stability_ari": {
+          "baseline": 0.655864,
+          "max": 0.786654,
+          "min": 0.581375
+        }
+      },
+      {
+        "k": 6,
+        "silhouette": {
+          "baseline": 0.169317,
+          "max": 0.185435,
+          "min": 0.168543
+        },
+        "stability_ari": {
+          "baseline": 0.563914,
+          "max": 0.737543,
+          "min": 0.563914
+        }
+      }
+    ],
+    "seeds": [
+      20260903,
+      20260904,
+      20260905,
+      20260906,
+      20260907,
+      20260908,
+      20260909,
+      20260910,
+      20260911,
+      20260912
+    ],
+    "selected_counts": {
+      "2": 10
+    }
+  },
+  "holdout": {
+    "checks": {
+      "maximum": "unchanged",
+      "minimum": "unchanged",
+      "uniform": "unchanged"
+    },
+    "holdout_rows": 60,
+    "train_rows": 180
+  },
+  "integrity": {
+    "lf_sha256": {
+      "configuration": "95922934159c3a4d5e831978caa3b3fb09893ed4167d376301328f21a1fa79ea",
+      "public_artifact": "5be56d05d5fb4ba39dc5857ce67c540150da0a4860f5091d32e1bdbacaad3015",
+      "synthetic_input": "2bd107f30491956c0c84fe06de4e90da23c11e08a5b74553769083c86700168f"
+    },
+    "line_endings": {
+      "crlf": "pass",
+      "lf": "pass",
+      "mixed": "pass"
+    },
+    "one_byte_changes": {
+      "configuration": "detected",
+      "public_artifact": "detected",
+      "synthetic_input": "detected"
+    },
+    "schema": "public-reproducibility-manifest/v2",
+    "unmodified_manifest": "pass"
+  },
+  "missing_stress": {
+    "fixed_k": 2,
+    "mask_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "results": [
+      {
+        "complete_case_ari": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "complete_rows": [
+          138,
+          141
+        ],
+        "masked_cells": 45,
+        "median_all_ari": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "median_ari": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "percent": 5
+      },
+      {
+        "complete_case_ari": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "complete_rows": [
+          101,
+          112
+        ],
+        "masked_cells": 90,
+        "median_all_ari": {
+          "max": 1.0,
+          "mean": 0.995555,
+          "min": 0.977777
+        },
+        "median_ari": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "percent": 10
+      },
+      {
+        "complete_case_ari": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "complete_rows": [
+          53,
+          64
+        ],
+        "masked_cells": 180,
+        "median_all_ari": {
+          "max": 1.0,
+          "mean": 0.980049,
+          "min": 0.955802
+        },
+        "median_ari": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "percent": 20
+      }
+    ]
+  },
+  "rejected_inputs": {
+    "cluster_label": true,
+    "incident": true,
+    "missing": true,
+    "out_of_range": true,
+    "persistent_key": true,
+    "workplace_id": true
+  },
+  "runtime": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "platform": "Windows",
+    "python": "3.12.16",
+    "scikit-learn": "1.5.1",
+    "scipy": "1.17.1"
+  },
+  "scope": "synthetic inputs only; no historical k=6 replication"
+}

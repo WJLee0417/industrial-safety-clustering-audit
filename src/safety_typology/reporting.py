@@ -80,4 +80,4 @@ def write_aggregate_report(report: dict[str, object], destination: Path) -> None
     required = PUBLIC_REPORT_KEYS.difference({"robustness_audit"})
     if not required.issubset(report) or not set(report).issubset(PUBLIC_REPORT_KEYS):
         raise ValueError("public report contains undeclared output fields")
-    destination.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    destination.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")

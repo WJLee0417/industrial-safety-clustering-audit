@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from safety_typology.pipeline import analyze
 from safety_typology.reporting import write_aggregate_report
 from safety_typology.reproducibility import (
     MANIFEST_RELATIVE_PATH,
+    PUBLIC_WORKFLOW_FILES,
     build_manifest,
     canonical_json_text,
     hash_public_workflow_file,
@@ -124,3 +126,51 @@ def test_public_hash_api_rejects_generic_or_outside_paths(tmp_path: Path) -> Non
         hash_public_workflow_file(root, Path("README.md"))
     with pytest.raises(ValueError, match="allowlisted"):
         hash_public_workflow_file(root, Path("../outside.csv"))
+
+
+@pytest.mark.parametrize("style", ["lf", "crlf", "mixed"])
+def test_line_endings_against_committed_reference(tmp_path: Path, style: str) -> None:
+    for relative in (Path(".python-version"), MANIFEST_RELATIVE_PATH):
+        (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / relative).write_bytes((ROOT / relative).read_bytes())
+    reference = json.loads((ROOT / MANIFEST_RELATIVE_PATH).read_bytes())
+    assert reference["schema_version"] == "public-reproducibility-manifest/v2"
+    for role, relative in PUBLIC_WORKFLOW_FILES.items():
+        lf = (ROOT / relative).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(lf).hexdigest() == reference[role]["sha256"]
+        count = {"lf": 0, "crlf": -1, "mixed": 1}[style]
+        (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / relative).write_bytes(lf.replace(b"\n", b"\r\n", count))
+    assert verify_manifest(tmp_path) == reference
+    assert build_manifest(tmp_path) == reference
+
+
+@pytest.mark.parametrize("relative", list(PUBLIC_WORKFLOW_FILES.values()))
+def test_crlf_does_not_hide_whitespace_or_content_changes(tmp_path: Path, relative: Path) -> None:
+    _write_clean_public_workflow(tmp_path)
+    path = tmp_path / relative
+    data = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    assert data.endswith(b"\r\n")
+    for changed in (data[:-2], data + b" ", data.replace(b"\r\n", b" \r\n", 1)):
+        path.write_bytes(changed)
+        with pytest.raises(ValueError, match="hash mismatch"):
+            verify_manifest(tmp_path)
+    path.write_bytes(data.replace(b"\r\n", b"\r\r\n", 1))
+    with pytest.raises(ValueError, match="bare CR"):
+        verify_manifest(tmp_path)
+
+
+def test_generated_summary_and_manifest_use_lf(tmp_path: Path) -> None:
+    _write_clean_public_workflow(tmp_path)
+    for relative in (PUBLIC_WORKFLOW_FILES["public_artifact"], MANIFEST_RELATIVE_PATH):
+        raw = (tmp_path / relative).read_bytes()
+        assert b"\r" not in raw
+        assert raw.endswith(b"\n")
+
+
+def test_legacy_manifest_is_not_silently_reinterpreted(tmp_path: Path) -> None:
+    manifest = _write_clean_public_workflow(tmp_path)
+    manifest["schema_version"] = "public-reproducibility-manifest/v1"
+    (tmp_path / MANIFEST_RELATIVE_PATH).write_text(canonical_json_text(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="schema version"):
+        verify_manifest(tmp_path)

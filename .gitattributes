@@ -1,0 +1,4 @@
+/configs/public_example.json text eol=lf
+/data/synthetic/survey_example.csv text eol=lf
+/artifacts/public/summary.json text eol=lf
+/artifacts/public/reproducibility_manifest.json text eol=lf
